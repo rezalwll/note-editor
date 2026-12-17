@@ -67,7 +67,7 @@ export default async function SupportPage() {
                 <Link
                   key={ticket.id}
                   href={`/support/${ticket.id}`}
-                  className="group rounded-2xl border border-slate-200 p-4 transition hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-[0_12px_28px_rgba(79,70,229,0.08)]"
+                  className="group rounded-2xl border border-slate-200 p-4 transition hover:border-indigo-200 hover:shadow-[0_12px_28px_rgba(79,70,229,0.08)]"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">

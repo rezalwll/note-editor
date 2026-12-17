@@ -257,7 +257,7 @@ export function SectionNotebookTabs({
                  "inline-flex h-6 items-center rounded-t-md text-xs transition",
                  "cursor-pointer",
                  isEditing ? "px-4" : null,
-                 isActive ? "translate-y-[1px]" : "hover:-translate-y-px",
+                 isActive ? "translate-y-[1px]" : "hover:brightness-95",
                  draggedNotebookId === notebook.id ? "opacity-70" : null,
                )}
               style={{
