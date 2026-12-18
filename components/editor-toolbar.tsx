@@ -112,7 +112,7 @@ function ColorPalette({
             aria-checked={currentColor.toLowerCase() === color}
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => onSelect(color)}
-            className="h-[22px] w-[22px] rounded-sm border border-black/10 transition hover:scale-110 hover:ring-2 hover:ring-[#818cf8]"
+            className="h-[22px] w-[22px] rounded-sm border border-black/10 transition-shadow hover:ring-2 hover:ring-[#818cf8]"
             style={{ backgroundColor: color }}
           />
         ))}
@@ -132,7 +132,7 @@ function ColorPalette({
               aria-checked={currentColor.toLowerCase() === color}
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => onSelect(color)}
-              className="h-[22px] w-[22px] rounded-sm border border-black/10 transition hover:scale-110 hover:ring-2 hover:ring-[#818cf8]"
+              className="h-[22px] w-[22px] rounded-sm border border-black/10 transition-shadow hover:ring-2 hover:ring-[#818cf8]"
               style={{ backgroundColor: color }}
             />
           ))}

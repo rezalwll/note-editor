@@ -156,7 +156,7 @@ export function SectionGroupTabs({
                 });
               }}
                className={cn(
-                 "inline-flex h-8 items-center rounded-full border px-3 text-xs font-medium transition duration-200 hover:-translate-y-px",
+                 "inline-flex h-8 items-center rounded-full border px-3 text-xs font-medium transition duration-200 hover:brightness-95",
                  "cursor-pointer",
                  draggedGroupId === group.id ? "opacity-70" : null,
                )}
