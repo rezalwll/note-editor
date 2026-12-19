@@ -1,6 +1,6 @@
-# Personal Notebook
+# Notava · نوتاوا
 
-Single-user notebook web app built with `Next.js 16`, `React 19`, `Tailwind CSS 4`, `Prisma 7`, and `Postgres`.
+A Persian-first notebook built with Next.js, React, TypeScript, Tailwind CSS, Tiptap, Prisma, and PostgreSQL.
 
 ## Features
 
