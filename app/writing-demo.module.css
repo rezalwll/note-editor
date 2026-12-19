@@ -256,18 +256,18 @@
 @media (max-width: 920px) {
   .experience {
     width: min(620px, calc(100% - 36px));
-    margin: 40px auto 90px;
+    margin: 24px auto 64px;
     grid-template-columns: minmax(0, 1fr);
     text-align: center;
   }
 
   .steps {
     display: flex;
-    justify-content: space-around;
   }
 
   .steps li {
-    flex: 1;
+    flex: 1 1 0;
+    min-width: 0;
   }
 
   .steps li:not(:last-child)::before {
@@ -283,6 +283,7 @@
     flex-direction: column;
     gap: 11px;
     font-size: 13px;
+    text-align: center;
   }
 
   .steps small {
@@ -302,26 +303,39 @@
     gap: 16px;
   }
 
-  .paper label input,
-  .editor textarea {
+  .paper input,
+  .paper textarea {
     font-size: 16px;
   }
 
   .signup {
+    min-height: 44px;
     justify-self: center;
   }
 }
 
 @media (max-width: 480px) {
   .experience {
-    width: calc(100% - 24px);
+    width: calc(100% - 32px);
+    margin-bottom: 52px;
+    row-gap: 16px;
+  }
+
+  .scene {
+    min-height: 368px;
+    padding: 12px;
+    border-radius: 20px;
+  }
+
+  .paper {
+    padding: 16px;
+  }
+
+  .phone {
+    height: 344px;
   }
 
   .intro h2 {
     font-size: clamp(23px, 6.7vw, 30px);
-  }
-
-  .intro p {
-    font-size: 12px;
   }
 }
