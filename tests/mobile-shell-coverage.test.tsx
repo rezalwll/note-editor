@@ -230,7 +230,7 @@ describe("MobileShell panels and installation", () => {
   });
 
   it("toggles every panel, positions profile and dismisses it inside/outside correctly", async () => {
-    renderShell();
+    const view = renderShell();
     expect(screen.queryByTestId("mobile-sync")).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "باز کردن پروفایل" }));
@@ -241,6 +241,14 @@ describe("MobileShell panels and installation", () => {
     expect(screen.getByText("@owner")).toBeInTheDocument();
     fireEvent.resize(window);
     fireEvent.scroll(window);
+
+    mocks.pathname = "/pages/page-1";
+    view.rerender(<MobileShell {...props()} />);
+    fireEvent.resize(window);
+    expect(profile).toHaveStyle({ top: "60px" });
+
+    mocks.pathname = "/notebooks/notebook-1";
+    view.rerender(<MobileShell {...props()} />);
     fireEvent.pointerDown(document.body);
     await waitFor(() => expect(screen.queryByText("@owner")).not.toBeInTheDocument());
 
