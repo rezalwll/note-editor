@@ -73,6 +73,10 @@ export async function createE2EAccount(label: string): Promise<E2EAccount> {
   return { id, username, password: E2E_PASSWORD };
 }
 
+export async function grantE2EAdminAccess(userId: string) {
+  await pool.query("UPDATE users SET is_admin = TRUE WHERE id = $1", [userId]);
+}
+
 export async function deleteE2EAccount(userId: string) {
   await pool.query("DELETE FROM users WHERE id = $1", [userId]);
 }

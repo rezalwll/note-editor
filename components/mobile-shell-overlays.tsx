@@ -232,7 +232,7 @@ type MobileProfileMenuProps = {
   handleInstall: (event: InstallPromptEvent) => Promise<void>;
   installEvent: InstallPromptEvent | null;
   logoutAndClearClientData: () => Promise<void>;
-  position: { top: number; left: number };
+  top: number;
   profileMenuRef: RefObject<HTMLDivElement | null>;
 };
 
@@ -243,7 +243,7 @@ export function MobileProfileMenu({
   handleInstall,
   installEvent,
   logoutAndClearClientData,
-  position,
+  top,
   profileMenuRef,
 }: MobileProfileMenuProps) {
   return (
@@ -251,8 +251,8 @@ export function MobileProfileMenu({
       <div className="fixed inset-0 z-[120] bg-black/10" />
       <div
         ref={profileMenuRef}
-        className="fixed z-[130] flex w-[224px] flex-col rounded-[24px] border border-[#e8e8f1] bg-white/96 p-2 shadow-[0_24px_64px_rgba(35,50,77,0.20)] backdrop-blur-xl"
-        style={{ top: `${position.top}px`, left: `${position.left}px` }}
+        className="fixed inset-x-0 z-[130] mx-auto flex w-[224px] max-w-[calc(100%-1.5rem)] flex-col rounded-[24px] border border-[#e8e8f1] bg-white/96 p-2 shadow-[0_24px_64px_rgba(35,50,77,0.20)] backdrop-blur-xl"
+        style={{ top }}
       >
         <div className="rounded-[18px] bg-[linear-gradient(135deg,#f3f0ff,#eef8ff)] px-3 py-3 text-right" dir="rtl">
           <div className="truncate text-sm font-bold text-[#23324d]">

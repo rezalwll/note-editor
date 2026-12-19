@@ -5,6 +5,7 @@ import {
   findFirstPageInNotebook,
   findPage,
   findPageByTitle,
+  grantE2EAdminAccess,
 } from "./support/db";
 import {
   expect,
@@ -136,6 +137,49 @@ test("keeps the desktop editor inside the viewport with isolated scrolling", asy
   await expect
     .poll(() => page.evaluate(() => window.scrollY))
     .toBe(0);
+});
+
+test("keeps the desktop account controls and editor toolbar inside a narrow viewport", async ({
+  page,
+  account,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await login(page, account);
+
+  const support = page.getByRole("link", {
+    name: "پشتیبانی و ارتباط با توسعه‌دهنده",
+  });
+  const profile = page.getByRole("button", { name: new RegExp(account.username) });
+  const fontSize = page.getByRole("button", { name: "font-size", exact: true });
+
+  await expect(support).toBeInViewport({ ratio: 1 });
+  await expect(profile).toBeInViewport({ ratio: 1 });
+  await expect(fontSize).toBeInViewport({ ratio: 1 });
+});
+
+test("centers the mobile profile menu and its administration link", async ({
+  page,
+  account,
+}) => {
+  await grantE2EAdminAccess(account.id);
+  await login(page, account);
+
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.getByRole("button", { name: "باز کردن پروفایل" }).click();
+    const adminLink = page.getByRole("link", { name: "مرکز مدیریت", exact: true });
+    await expect(adminLink).toHaveAttribute("href", "/admin");
+
+    const centerOffset = await adminLink.evaluate((link) => {
+      const text = document.createRange();
+      text.selectNodeContents(link);
+      const { left, width } = text.getBoundingClientRect();
+      return Math.abs(left + width / 2 - window.innerWidth / 2);
+    });
+    expect(centerOffset).toBeLessThanOrEqual(1);
+    await page.mouse.click(5, 400);
+    await expect(adminLink).toBeHidden();
+  }
 });
 
 test("moves a notebook between groups and keeps navigation stable", async ({

@@ -64,7 +64,7 @@ type MobileShellViewProps = {
   pathname: string;
   profileMenuRef: RefObject<HTMLDivElement | null>;
   profileOpen: boolean;
-  profilePanelPosition: { top: number; left: number };
+  profilePanelTop: number;
   profileTriggerRef: RefObject<HTMLButtonElement | null>;
   restorePage: (pageId: string) => void;
   sectionsOpen: boolean;
@@ -136,7 +136,7 @@ export function MobileShellView({
   pathname,
   profileMenuRef,
   profileOpen,
-  profilePanelPosition,
+  profilePanelTop,
   profileTriggerRef,
   restorePage,
   sectionsOpen,
@@ -269,7 +269,7 @@ export function MobileShellView({
           handleInstall={handleInstall}
           installEvent={installEvent}
           logoutAndClearClientData={logoutAndClearClientData}
-          position={profilePanelPosition}
+          top={profilePanelTop}
           profileMenuRef={profileMenuRef}
         />
       ) : null}

@@ -71,7 +71,7 @@ export function MobileShell({ notebooks, groups, currentUser }: MobileShellProps
   const [actionSheet, setActionSheet] = useState<ActionSheetState>(null);
   const [isPending, startTransition] = useTransition();
   const [installEvent, setInstallEvent] = useState<InstallPromptEvent | null>(null);
-  const [profilePanelPosition, setProfilePanelPosition] = useState({ top: 0, left: 0 });
+  const [profilePanelTop, setProfilePanelTop] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const groupInputRef = useRef<HTMLInputElement | null>(null);
   const notebookInputRef = useRef<HTMLInputElement | null>(null);
@@ -152,20 +152,17 @@ export function MobileShell({ notebooks, groups, currentUser }: MobileShellProps
     }
 
     const updatePanelPosition = () => {
-      const rect = profileTriggerRef.current!.getBoundingClientRect();
-      const panelWidth = 224;
-      const panelHeight = 286;
+      const rect = profileTriggerRef.current?.getBoundingClientRect();
+      if (!rect) {
+        return;
+      }
 
-      setProfilePanelPosition({
-        top:
-          rect.top > window.innerHeight / 2
-            ? Math.max(12, rect.top - panelHeight - 10)
-            : rect.bottom + 10,
-        left: Math.min(
-          Math.max(12, rect.right - panelWidth),
-          window.innerWidth - panelWidth - 12,
-        ),
-      });
+      const panelHeight = 286;
+      setProfilePanelTop(
+        rect.top > window.innerHeight / 2
+          ? Math.max(12, rect.top - panelHeight - 10)
+          : rect.bottom + 10,
+      );
     };
 
     updatePanelPosition();
@@ -607,7 +604,7 @@ export function MobileShell({ notebooks, groups, currentUser }: MobileShellProps
       pathname={pathname}
       profileMenuRef={profileMenuRef}
       profileOpen={profileOpen}
-      profilePanelPosition={profilePanelPosition}
+      profilePanelTop={profilePanelTop}
       profileTriggerRef={profileTriggerRef}
       restorePage={restorePage}
       sectionsOpen={sectionsOpen}

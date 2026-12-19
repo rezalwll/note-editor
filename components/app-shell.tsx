@@ -90,8 +90,9 @@ export async function AppShell({ children, currentUser }: AppShellProps) {
         <div className="sticky top-0 z-40 hidden shrink-0 overflow-visible xl:block">
           <header className="border-b border-[#b5baff] bg-[linear-gradient(90deg,rgba(159,161,255,0.94)_0%,rgba(181,186,255,0.94)_32%,rgba(174,226,255,0.92)_68%,rgba(217,249,223,0.9)_100%)] backdrop-blur">
             <div className="flex items-center justify-between gap-4 px-4 py-2.5">
-              <div className="flex items-center gap-3">
+              <div className="flex min-w-0 items-center gap-3">
                 <BrandLogo
+                  className="shrink-0"
                   frameClassName="h-7 w-[110px] min-w-[110px]"
                   priority
                   showWordmark={false}
@@ -100,12 +101,12 @@ export async function AppShell({ children, currentUser }: AppShellProps) {
                   href="/workspace"
                   aria-label="خانه"
                   title="خانه"
-                  className="inline-flex h-10 items-center gap-2 rounded-2xl border border-white/55 bg-white/84 px-3 text-sm font-semibold text-[#32406d] shadow-[0_8px_22px_rgba(15,23,42,0.08)] transition hover:bg-white"
+                  className="inline-flex h-10 shrink-0 items-center gap-2 rounded-2xl border border-white/55 bg-white/84 px-3 text-sm font-semibold text-[#32406d] shadow-[0_8px_22px_rgba(15,23,42,0.08)] transition hover:bg-white"
                 >
                   <Home className="h-[18px] w-[18px]" aria-hidden="true" />
                   <span>خانه</span>
                 </Link>
-                <SearchTrigger className="inline-flex h-10 items-center gap-2 rounded-2xl border border-white/55 bg-white/84 px-3 py-1.5 text-[#32406d] shadow-[0_8px_22px_rgba(15,23,42,0.08)] transition hover:bg-white" />
+                <SearchTrigger className="inline-flex h-10 shrink-0 items-center gap-2 rounded-2xl border border-white/55 bg-white/84 px-3 py-1.5 text-[#32406d] shadow-[0_8px_22px_rgba(15,23,42,0.08)] transition hover:bg-white" />
                 <EditorToolbar />
               </div>
 

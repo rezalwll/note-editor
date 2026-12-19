@@ -236,7 +236,7 @@ describe("MobileShell panels and installation", () => {
     fireEvent.click(screen.getByRole("button", { name: "باز کردن پروفایل" }));
     expect(screen.getByText("@owner")).toBeInTheDocument();
     const profile = screen.getByText("@owner").closest("div.fixed")!;
-    expect(profile).toHaveStyle({ top: "60px", left: "12px" });
+    expect(profile).toHaveStyle({ top: "60px" });
     fireEvent.pointerDown(profile);
     expect(screen.getByText("@owner")).toBeInTheDocument();
     fireEvent.resize(window);

@@ -95,7 +95,7 @@ export function DesktopProfileMenu({
   }, [open]);
 
   return (
-    <div className="relative flex items-center gap-2">
+    <div className="relative flex shrink-0 items-center gap-2">
       <SyncStatusIndicator userId={currentUser.id} />
       <AppLockButton
         configured={Boolean(currentUser.appLockConfigured)}
