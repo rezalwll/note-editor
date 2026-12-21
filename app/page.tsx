@@ -47,6 +47,11 @@ function LandingFooter() {
             <Image src="/brand/notava-logo.png" alt="نوتاوا" width={142} height={46} />
           </a>
           <p>نوتاوا دفتر یادداشت فارسی توئه. ایده‌هات رو بنویس، مرتب کن و هرجا خواستی ادامه بده.</p>
+          <address className={styles.footerContact}>
+            <strong>اطلاعات تماس</strong>
+            <span>تهران، میدان ونک، کوچهٔ باران‌برگ، پلاک ۲۶، واحد ۵</span>
+            <span>تلفن <bdi dir="ltr">۰۲۱‑۰۳۶۱‑۵۸۴۷</bdi></span>
+          </address>
         </div>
         <nav aria-labelledby="footer-explore">
           <h2 id="footer-explore">آشنایی با نوتاوا</h2>
