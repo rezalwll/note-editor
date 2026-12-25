@@ -37,7 +37,7 @@ export function LandingHeader() {
   );
 }
 
-export function LandingFooter() {
+export function LandingFooter({ showTopLink = true }: { showTopLink?: boolean } = {}) {
   return (
     <footer className={styles.footer}>
       <div className={styles.footerContent}>
@@ -76,7 +76,9 @@ export function LandingFooter() {
             </a>
           </div>
           <small>© تمامی حقوق این وب‌سایت برای نوتاوا محفوظ است.</small>
-          <a href="#top">بازگشت به بالا <ArrowUp size={16} aria-hidden="true" /></a>
+          {showTopLink && (
+            <a href="#top">بازگشت به بالا <ArrowUp size={16} aria-hidden="true" /></a>
+          )}
         </div>
       </div>
     </footer>

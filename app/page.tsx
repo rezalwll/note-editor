@@ -21,6 +21,7 @@ import compactEditorPreview from "@/public/landing/notava-editor-compact.webp";
 import editorPreview from "@/public/landing/notava-editor.webp";
 import lockPreview from "@/public/landing/notava-lock.webp";
 import { CollectionThemeDemo } from "./collection-theme-demo";
+import { HomeScrollControl } from "./home-scroll-control";
 import { LandingFooter, LandingHeader } from "./landing-chrome";
 import { WritingDemo } from "./writing-demo";
 import styles from "./landing.module.css";
@@ -272,7 +273,8 @@ export default function LandingPage() {
           </div>
         </section>
       </main>
-      <LandingFooter />
+      <LandingFooter showTopLink={false} />
+      <HomeScrollControl />
     </div>
   );
 }

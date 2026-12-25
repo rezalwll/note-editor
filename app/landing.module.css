@@ -1159,6 +1159,61 @@
   color: white;
 }
 
+.scrollControl {
+  position: fixed;
+  z-index: 20;
+  right: max(clamp(14px, 2.5vw, 30px), calc(env(safe-area-inset-right) + 10px));
+  bottom: max(clamp(14px, 2.5vw, 30px), calc(env(safe-area-inset-bottom) + 10px));
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 5px solid transparent;
+  border-radius: 50%;
+  background: #f5f5ff padding-box;
+  color: var(--primary-dark);
+  box-shadow: inset 0 0 0 1px var(--line);
+  cursor: pointer;
+}
+
+.scrollControl:is(:hover, :focus-visible) {
+  background-color: #eceeff;
+}
+
+.scrollControl:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.scrollControl > svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+}
+
+.scrollControl[data-direction="up"] > svg {
+  rotate: 180deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scrollControl {
+    transition: background-color 200ms ease;
+  }
+
+  .scrollControl > svg {
+    transition: rotate 240ms ease;
+  }
+}
+
+@media (max-width: 700px) {
+  .page:has(.scrollControl) .footerBottom {
+    padding-block-end: max(72px, calc(env(safe-area-inset-bottom) + 66px));
+  }
+}
+
 @media (max-width: 1100px) {
   .navLinks {
     gap: 18px;
