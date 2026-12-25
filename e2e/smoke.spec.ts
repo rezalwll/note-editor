@@ -15,6 +15,23 @@ test("shows the public landing page and links to login and signup", async ({ pag
   await expect(page).toHaveURL(/\/login$/);
 });
 
+test("serves the landing page favicon and crawler rules publicly", async ({ page }) => {
+  await page.goto("/");
+
+  const icon = page.locator('head link[rel="icon"]');
+  await expect(icon).toHaveAttribute("href", "/brand/notava-icon-192.png");
+  await expect(icon).toHaveAttribute("sizes", "192x192");
+
+  const favicon = await page.request.get("/brand/notava-icon-192.png", { maxRedirects: 0 });
+  expect(favicon.status()).toBe(200);
+  expect(favicon.headers()["content-type"]).toMatch(/^image\/png/);
+
+  const robots = await page.request.get("/robots.txt", { maxRedirects: 0 });
+  expect(robots.status()).toBe(200);
+  expect(robots.headers()["content-type"]).toMatch(/^text\/plain/);
+  expect(await robots.text()).toContain("Allow: /");
+});
+
 test("authenticates a real user through the login form", async ({
   page,
   account,
