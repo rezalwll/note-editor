@@ -1098,6 +1098,20 @@
   line-height: 2.1;
 }
 
+.footerContact {
+  display: grid;
+  gap: 4px;
+  margin-top: 16px;
+  color: #c6cfe9;
+  font-size: 13px;
+  font-style: normal;
+  line-height: 1.8;
+}
+
+.footerContact strong {
+  color: white;
+}
+
 .footer nav {
   display: flex;
   flex-direction: column;
