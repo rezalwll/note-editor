@@ -5,6 +5,7 @@ import { getSectionDocumentTitle } from "@/lib/page-title";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
+  robots: { index: false },
   title: getSectionDocumentTitle("ورود"),
 };
 

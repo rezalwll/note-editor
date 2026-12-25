@@ -1,0 +1,127 @@
+.content {
+  width: min(1120px, calc(100% - 32px));
+  min-width: 0;
+  margin-inline: auto;
+  padding-block: clamp(42px, 8vw, 100px);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+}
+
+.hero h1,
+.intro h1 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(28px, 5vw, 50px);
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.content p {
+  margin: 14px 0 0;
+  color: var(--body);
+  font-size: 15px;
+  line-height: 2;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.actions a {
+  text-align: center;
+}
+
+.actions a:focus-visible,
+.steps a:focus-visible {
+  outline: 2px solid var(--primary-dark);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 18px 42px rgba(58, 68, 122, 0.1);
+}
+
+.sections {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: clamp(30px, 6vw, 64px);
+}
+
+.sections section,
+.steps li {
+  padding: clamp(18px, 3vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: white;
+}
+
+.content h2 {
+  color: var(--ink);
+  font-size: clamp(17px, 2.4vw, 22px);
+  font-weight: 750;
+  line-height: 1.65;
+}
+
+.article {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.steps {
+  display: grid;
+  gap: 14px;
+  margin-top: 28px;
+  list-style: persian inside;
+}
+
+.steps li::marker {
+  color: var(--primary-dark);
+  font-weight: 800;
+}
+
+.steps h2 {
+  display: inline;
+}
+
+.steps a {
+  color: var(--primary-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.figure {
+  margin: 24px 0 0;
+}
+
+.figure figcaption {
+  margin-top: 10px;
+  color: var(--body);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+@media (max-width: 720px) {
+  .hero,
+  .sections {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

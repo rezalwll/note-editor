@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 import { getSessionCookieName, verifySession } from "@/lib/auth";
+import { publicContentPaths } from "@/lib/public-site";
 
 const isDevelopment = process.env.NODE_ENV !== "production";
 const safeIdPattern = /^[a-zA-Z0-9._:-]{1,128}$/;
@@ -52,7 +53,7 @@ export async function proxy(request: NextRequest) {
     pathname === "/login" ||
     pathname === "/signup";
   const isPublicRoute =
-    pathname === "/" ||
+    publicContentPaths.includes(pathname) ||
     isGuestOnlyRoute ||
     pathname === "/signup/verify" ||
     pathname === "/forgot-password" ||
@@ -89,6 +90,6 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|robots\\.txt$|sw.js|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|robots\\.txt$|sitemap\\.xml$|sw.js|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
   ],
 };

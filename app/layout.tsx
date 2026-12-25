@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 
 import { PwaRuntime } from "@/components/pwa-runtime";
+import { NOTAVA_ORIGIN } from "@/lib/public-site";
 import "./globals.css";
 
 const iranYekanSans = localFont({
@@ -29,7 +30,8 @@ const iranYekanSerif = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "notava",
+  metadataBase: new URL(NOTAVA_ORIGIN),
+  title: "نوتاوا",
   description: "فضای خصوصی notava برای یادداشت‌ها، مجموعه‌ها، زیر مجموعه‌ها و صفحه‌های شخصی است.",
   manifest: "/manifest.webmanifest",
   appleWebApp: {

@@ -3,17 +3,16 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
-  ArrowUp,
   Check,
   CheckCircle2,
   FolderOpen,
-  Headphones,
   Layers3,
   Move,
   Plus,
   Search,
 } from "lucide-react";
 
+import { NOTAVA_ORIGIN } from "@/lib/public-site";
 import layoutPreview from "@/public/landing/feature-editor.webp";
 import searchPreview from "@/public/landing/feature-search.webp";
 import structurePreview from "@/public/landing/feature-structure.webp";
@@ -22,65 +21,44 @@ import compactEditorPreview from "@/public/landing/notava-editor-compact.webp";
 import editorPreview from "@/public/landing/notava-editor.webp";
 import lockPreview from "@/public/landing/notava-lock.webp";
 import { CollectionThemeDemo } from "./collection-theme-demo";
+import { LandingFooter, LandingHeader } from "./landing-chrome";
 import { WritingDemo } from "./writing-demo";
 import styles from "./landing.module.css";
 
+const title = "نوتاوا | دفتر یادداشت فارسی برای موبایل و دسکتاپ";
+const description =
+  "با نوتاوا، دفتر یادداشت فارسی آنلاین، متن و تصویر را آزادانه بچینید، یادداشت‌ها را در مجموعه‌ها مرتب کنید و روی موبایل و دسکتاپ ادامه دهید.";
+
 export const metadata: Metadata = {
-  title: "نوتاوا | یک جای آرام برای فکرهای شلوغ",
-  description:
-    "نوتاوا فضای شخصی فارسی برای یادداشت‌برداری آزاد، دسته‌بندی ایده‌ها و ادامه‌دادن روی موبایل و دسکتاپ است.",
+  title,
+  description,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "نوتاوا | یک جای آرام برای فکرهای شلوغ",
-    description:
-      "آزاد بنویسید، ایده‌ها را به روش خودتان مرتب کنید و همه‌جا به آن‌ها دسترسی داشته باشید.",
+    title,
+    description,
+    url: "/",
+    siteName: "نوتاوا",
     locale: "fa_IR",
     type: "website",
+    images: [
+      {
+        url: "/landing/notava-editor.webp",
+        width: editorPreview.width,
+        height: editorPreview.height,
+        alt: "محیط دفتر یادداشت فارسی نوتاوا",
+      },
+    ],
   },
 };
 
-function LandingFooter() {
-  return (
-    <footer className={styles.footer}>
-      <div className={styles.footerContent}>
-        <div className={styles.footerBrand}>
-          <a href="#top" aria-label="نوتاوا، ابتدای صفحه">
-            <Image src="/brand/notava-logo.png" alt="نوتاوا" width={142} height={46} />
-          </a>
-          <p>نوتاوا دفتر یادداشت فارسی توئه. ایده‌هات رو بنویس، مرتب کن و هرجا خواستی ادامه بده.</p>
-        </div>
-        <nav aria-labelledby="footer-explore">
-          <h2 id="footer-explore">آشنایی با نوتاوا</h2>
-          <a href="#features">امکانات</a>
-          <a href="#experience">تجربه‌ی نوشتن</a>
-          <a href="#security">امنیت یادداشت‌ها</a>
-          <a href="#questions">پرسش‌های متداول</a>
-        </nav>
-        <nav aria-labelledby="footer-account">
-          <h2 id="footer-account">حساب کاربری</h2>
-          <Link href="/signup">ساخت حساب</Link>
-          <Link href="/login">ورود به حساب</Link>
-          <Link href="/forgot-password">بازیابی رمز عبور</Link>
-          <Link href="/support">
-            <Headphones size={16} aria-hidden="true" />
-            ورود به پشتیبانی
-          </Link>
-        </nav>
-        <div className={styles.footerBottom}>
-          <div className={styles.rycodeCredit} lang="fa" dir="rtl">
-            طراحی و توسعه توسط{" "}
-            <a href="https://rycode.ir" target="_blank" rel="noopener noreferrer">
-              <strong>
-                <span>رای</span>کد | <bdi dir="ltr" lang="en"><span>RY</span>CODE</bdi>
-              </strong>
-            </a>
-          </div>
-          <small>© تمامی حقوق این وب‌سایت برای نوتاوا محفوظ است.</small>
-          <a href="#top">بازگشت به بالا <ArrowUp size={16} aria-hidden="true" /></a>
-        </div>
-      </div>
-    </footer>
-  );
-}
+const websiteData = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "نوتاوا",
+  alternateName: "Notava",
+  url: new URL("/", NOTAVA_ORIGIN).href,
+  inLanguage: "fa",
+};
 
 function SectionHeading({
   eyebrow,
@@ -103,50 +81,27 @@ function SectionHeading({
 export default function LandingPage() {
   return (
     <div className={styles.page} id="top">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteData).replace(/</g, "\\u003c") }}
+      />
       <div className={styles.heroBackdrop} aria-hidden="true">
         <span className={styles.heroOrbOne} />
         <span className={styles.heroOrbTwo} />
         <span className={styles.heroGrid} />
       </div>
 
-      <header className={styles.header}>
-        <nav className={styles.nav} aria-label="ناوبری اصلی">
-          <Link href="/" className={styles.logoLink} aria-label="صفحه اصلی نوتاوا">
-            <Image
-              src="/brand/notava-logo.png"
-              alt="نوتاوا"
-              width={142}
-              height={46}
-              priority
-            />
-          </Link>
-
-          <div className={styles.navLinks}>
-            <a href="#features">امکانات</a>
-            <a href="#experience">تجربه‌ی نوشتن</a>
-            <a href="#security">امنیت و خیال راحت</a>
-            <a href="#questions">پرسش‌ها</a>
-          </div>
-
-          <div className={styles.navActions}>
-            <Link href="/login" className={styles.loginLink}>ورود</Link>
-            <Link href="/signup" className={styles.navCta}>
-              شروع در نوتاوا
-              <ArrowLeft size={16} />
-            </Link>
-          </div>
-        </nav>
-      </header>
+      <LandingHeader />
 
       <main>
         <section className={styles.hero}>
           <div className={styles.heroCopy}>
             <h1>
-              یک جای آرام{" "}
-              <span>برای فکرهای شلوغ.</span>
+              نوتاوا،{" "}
+              <span>دفتر یادداشت فارسی</span>
             </h1>
             <p className={styles.heroLead}>
-              نوتاوا فضای فارسی شما برای نوشتن آزاد و مرتب‌کردن ایده‌هاست.
+              یک جای آرام برای فکرهای شلوغ. یادداشت‌هایت را بنویس، مرتب کن و روی موبایل یا دسکتاپ ادامه بده.
             </p>
             <div className={styles.heroActions}>
               <Link href="/signup" className={styles.primaryCta}>
