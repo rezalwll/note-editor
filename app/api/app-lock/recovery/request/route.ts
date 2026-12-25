@@ -14,13 +14,13 @@ export async function POST() {
   const user = await requireAuthenticatedUser();
   if (!user.appLockPatternHash) {
     return NextResponse.json(
-      { error: "قفل برنامه برای این حساب فعال نیست." },
+      { error: "قفل برنامه برای این حساب فعال نیست" },
       { status: 409 },
     );
   }
   if (!user.email) {
     return NextResponse.json(
-      { error: "برای این حساب ایمیلی ثبت نشده است." },
+      { error: "برای این حساب ایمیلی ثبت نشده است" },
       { status: 400 },
     );
   }
@@ -34,7 +34,7 @@ export async function POST() {
   if (elapsedSinceLastSend < APP_LOCK_RESET_RESEND_MS) {
     return NextResponse.json(
       {
-        error: "برای ارسال دوباره کمی صبر کنید.",
+        error: "برای ارسال دوباره کمی صبر کنید",
         retryAfterMs: APP_LOCK_RESET_RESEND_MS - elapsedSinceLastSend,
       },
       { status: 429 },
@@ -81,7 +81,7 @@ export async function POST() {
 
   await prisma.appLockResetCode.deleteMany({ where: { userId: user.id } });
   return NextResponse.json(
-    { error: "ارسال ایمیل در حال حاضر ممکن نیست. کمی بعد دوباره تلاش کنید." },
+    { error: "ارسال ایمیل در حال حاضر ممکن نیست، کمی بعد دوباره تلاش کنید" },
     { status: 503 },
   );
 }

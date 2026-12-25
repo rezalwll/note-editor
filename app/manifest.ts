@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "notava",
     short_name: "notava",
     description:
-      "فضای خصوصی notava برای یادداشت‌ها، مجموعه‌ها، زیرمجموعه‌ها و صفحه‌ها.",
+      "فضای خصوصی notava برای یادداشت‌ها، مجموعه‌ها، زیرمجموعه‌ها و صفحه‌ها",
     id: "/",
     start_url: "/workspace",
     display: "standalone",

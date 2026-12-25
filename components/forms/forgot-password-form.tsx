@@ -52,7 +52,7 @@ export function ForgotPasswordForm({ supportEmail }: ForgotPasswordFormProps) {
         ارسال لینک بازیابی
       </SubmitButton>
       <p className="text-center text-sm leading-7 text-stone-600">
-        اگر ایمیل را ندیدید، پوشه اسپم را هم چک کنید.
+        اگر ایمیل را ندیدید، پوشه اسپم را هم چک کنید
         {supportEmail ? (
           <>
             {" "}
@@ -60,7 +60,7 @@ export function ForgotPasswordForm({ supportEmail }: ForgotPasswordFormProps) {
             <a href={`mailto:${supportEmail}`} className="font-medium text-amber-700 hover:text-amber-800">
               پشتیبانی
             </a>{" "}
-            تماس بگیرید.
+            تماس بگیرید
           </>
         ) : null}
       </p>

@@ -36,7 +36,7 @@ export default async function ResetPasswordPage({
           ) : (
             <div className="space-y-4">
               <p className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm leading-7 text-rose-700">
-                لینک بازیابی ناقص است. دوباره درخواست بازیابی بدهید.
+                لینک بازیابی ناقص است، دوباره درخواست بازیابی بدهید
               </p>
               <Link href="/forgot-password" className="font-medium text-amber-700 hover:text-amber-800">
                 درخواست لینک جدید

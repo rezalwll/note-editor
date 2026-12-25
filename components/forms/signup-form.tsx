@@ -94,7 +94,7 @@ export function SignupForm({ initialEmail = "" }: SignupFormProps) {
         </div>
       </div>
       <p className="rounded-2xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm leading-7 text-stone-600">
-        بعد از ثبت‌نام، یک کد ۶ رقمی برای شما ایمیل می‌شود. پوشه Spam را هم بررسی کنید.
+        بعد از ثبت‌نام، یک کد ۶ رقمی برای شما ایمیل می‌شود، پوشه Spam را هم بررسی کنید
       </p>
       {state.error ? (
         <p className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">

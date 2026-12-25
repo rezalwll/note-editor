@@ -9,22 +9,22 @@ import hills from "@/public/landing/notava-hills.webp";
 import styles from "./writing-demo.module.css";
 
 const steps = [
-  { number: "۱", title: "مجموعه", hint: "یه اسم برای مجموعه‌ات انتخاب کن، مثلاً «سفرها»." },
-  { number: "۲", title: "یادداشت", hint: "عنوان و متن اولین یادداشتت رو بنویس." },
-  { number: "۳", title: "نمای موبایل", hint: "ببین همین یادداشت روی گوشی چطور دیده می‌شه." },
+  { number: "۱", title: "مجموعه", hint: "یه اسم برای مجموعه‌ات انتخاب کن، مثلاً «سفرها»" },
+  { number: "۲", title: "یادداشت", hint: "عنوان و متن اولین یادداشتت رو بنویس" },
+  { number: "۳", title: "نمای موبایل", hint: "ببین همین یادداشت روی گوشی چطور دیده می‌شه" },
 ];
 
 export function WritingDemo() {
   const [step, setStep] = useState(0);
   const [collection, setCollection] = useState("سفرها");
   const [title, setTitle] = useState("سفر به ماسال");
-  const [body, setBody] = useState("پنجشنبه ساعت ۶ صبح راه می‌افتیم.\nیادم باشه دوربین و بارونی رو بردارم.");
+  const [body, setBody] = useState("پنجشنبه ساعت ۶ صبح راه می‌افتیم\nیادم باشه دوربین و بارونی رو بردارم");
 
   return (
     <section className={styles.experience} id="experience" aria-labelledby="writing-title">
       <div className={styles.intro}>
         <h2 id="writing-title">اولین یادداشتت در <span>سه قدم</span></h2>
-        <p>همین‌جا امتحان کن. نوشته‌های این بخش ذخیره نمی‌شن.</p>
+        <p>همین‌جا امتحان کن<br />نوشته‌های این بخش ذخیره نمی‌شن</p>
         <ol className={styles.steps} aria-label="مراحل نوشتن یادداشت">
           {steps.map(({ number, title, hint }, index) => (
             <li key={title}>
@@ -48,7 +48,7 @@ export function WritingDemo() {
           <span className="sr-only" aria-live="polite">{steps[step].title}</span>
           {step === 0 ? (
             <>
-              <h3><FolderPlus size={23} /> مجموعهٔ جدید</h3>
+              <h3><FolderPlus size={23} /> مجموعه جدید</h3>
               <label>
                 نام مجموعه
                 <input
@@ -63,7 +63,7 @@ export function WritingDemo() {
           ) : (
             <div className={styles.path}>
               <Folder size={17} />
-              <span>{collection.trim() || "مجموعهٔ بدون نام"}</span>
+              <span>{collection.trim() || "مجموعه بدون نام"}</span>
             </div>
           )}
           {step === 1 && (

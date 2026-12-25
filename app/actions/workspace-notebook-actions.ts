@@ -71,14 +71,14 @@ export async function createNotebookInlineAction(
   const parsedGroupId = z.string().cuid().safeParse(groupId);
 
   if (!parsedName.success || !parsedGroupId.success) {
-    return { error: "نام زیر مجموعه معتبر نیست." };
+    return { error: "نام زیر مجموعه معتبر نیست" };
   }
 
   {
     const group = await getOwnedGroup(user.id, parsedGroupId.data);
 
     if (!group || group.systemKey === TRASH_GROUP_SYSTEM_KEY) {
-      return { error: "مجموعه معتبر نیست." };
+      return { error: "مجموعه معتبر نیست" };
     }
   }
 
@@ -130,7 +130,7 @@ export async function assignNotebookGroupInlineAction(
   const parsedGroupId = z.string().cuid().safeParse(groupId);
 
   if (!parsedNotebookIds.success || !parsedGroupId.success) {
-    return { error: "انتخاب مجموعه معتبر نیست." };
+    return { error: "انتخاب مجموعه معتبر نیست" };
   }
 
   const notebooks = await prisma.notebook.findMany({
@@ -142,14 +142,14 @@ export async function assignNotebookGroupInlineAction(
     notebooks.length !== parsedNotebookIds.data.length ||
     notebooks.some((notebook) => notebook.systemKey)
   ) {
-    return { error: "زیر مجموعه معتبر نیست." };
+    return { error: "زیر مجموعه معتبر نیست" };
   }
 
   {
     const group = await getOwnedGroup(user.id, parsedGroupId.data);
 
     if (!group || group.systemKey === TRASH_GROUP_SYSTEM_KEY) {
-      return { error: "مجموعه پیدا نشد." };
+      return { error: "مجموعه پیدا نشد" };
     }
   }
 
@@ -170,13 +170,13 @@ export async function renameNotebookInlineAction(id: string, name: string) {
   const notebookName = notebookNameSchema.safeParse(name);
 
   if (!notebookId.success || !notebookName.success) {
-    return { error: "نام زیر مجموعه معتبر نیست." };
+    return { error: "نام زیر مجموعه معتبر نیست" };
   }
 
   const notebook = await getOwnedNotebook(user.id, notebookId.data);
 
   if (!notebook || notebook.systemKey) {
-    return { error: "زیر مجموعه پیدا نشد." };
+    return { error: "زیر مجموعه پیدا نشد" };
   }
 
   await prisma.notebook.update({
@@ -197,13 +197,13 @@ export async function updateNotebookThemeInlineAction(
   const notebookId = z.string().cuid().safeParse(id);
 
   if (!notebookId.success || !isThemeKey(themeKey)) {
-    return { error: "رنگ زیر مجموعه معتبر نیست." };
+    return { error: "رنگ زیر مجموعه معتبر نیست" };
   }
 
   const notebook = await getOwnedNotebook(user.id, notebookId.data);
 
   if (!notebook || notebook.systemKey) {
-    return { error: "زیر مجموعه پیدا نشد." };
+    return { error: "زیر مجموعه پیدا نشد" };
   }
 
   await prisma.notebook.update({
@@ -225,13 +225,13 @@ export async function reorderNotebooksInlineAction(
   const parsedNotebookIds = z.array(z.string().cuid()).min(1).safeParse(notebookIds);
 
   if (!parsedGroupId.success || !parsedNotebookIds.success) {
-    return { error: "ترتیب زیر مجموعه‌ها معتبر نیست." };
+    return { error: "ترتیب زیر مجموعه‌ها معتبر نیست" };
   }
 
   const group = await getOwnedGroup(user.id, parsedGroupId.data);
 
   if (!group || group.systemKey === TRASH_GROUP_SYSTEM_KEY) {
-    return { error: "مجموعه پیدا نشد." };
+    return { error: "مجموعه پیدا نشد" };
   }
 
   const notebooks = await prisma.notebook.findMany({
@@ -245,7 +245,7 @@ export async function reorderNotebooksInlineAction(
   });
 
   if (notebooks.length !== parsedNotebookIds.data.length) {
-    return { error: "زیر مجموعه پیدا نشد." };
+    return { error: "زیر مجموعه پیدا نشد" };
   }
 
   await prisma.$transaction(
@@ -315,13 +315,13 @@ export async function archiveNotebookInlineAction(id: string) {
   const notebookId = z.string().cuid().safeParse(id);
 
   if (!notebookId.success) {
-    return { error: "زیر مجموعه معتبر نیست." };
+    return { error: "زیر مجموعه معتبر نیست" };
   }
 
   const notebook = await getOwnedNotebook(user.id, notebookId.data);
 
   if (!notebook || notebook.systemKey || notebook.deletedAt) {
-    return { error: "زیر مجموعه پیدا نشد." };
+    return { error: "زیر مجموعه پیدا نشد" };
   }
 
   const trashGroupId = await moveNotebookToTrash(user.id, notebook.id);
@@ -335,12 +335,12 @@ export async function deleteNotebookPermanentlyInlineAction(id: string) {
   const notebookId = z.string().cuid().safeParse(id);
 
   if (!notebookId.success) {
-    return { error: "زیر مجموعه معتبر نیست." };
+    return { error: "زیر مجموعه معتبر نیست" };
   }
 
   const deletedCount = await deleteTrashNotebooks(user.id, [notebookId.data]);
   if (deletedCount === 0) {
-    return { error: "زیر مجموعه حذف‌شده پیدا نشد." };
+    return { error: "زیر مجموعه حذف‌شده پیدا نشد" };
   }
 
   revalidatePath("/workspace");

@@ -635,7 +635,7 @@ describe("MobileShell page workflows", () => {
     renderShell();
     openPages();
     fireEvent.click(screen.getByRole("link", { name: "دفتر خالی" }));
-    expect(screen.getByText("این زیر مجموعه هنوز صفحه‌ای ندارد.")).toBeInTheDocument();
+    expect(screen.getByText("این زیر مجموعه هنوز صفحه‌ای ندارد")).toBeInTheDocument();
   });
 
   it("archives the active page and records reversible history", async () => {
@@ -697,13 +697,13 @@ describe("MobileShell page workflows", () => {
     mocks.pathname = "/notebooks/empty-notebook";
     const view = renderShell();
     openPages();
-    expect(screen.getByText("این زیر مجموعه هنوز صفحه‌ای ندارد.")).toBeInTheDocument();
+    expect(screen.getByText("این زیر مجموعه هنوز صفحه‌ای ندارد")).toBeInTheDocument();
     view.unmount();
 
     mocks.pathname = "/workspace";
     renderShell({ groups: [], notebooks: [] });
     openPages();
-    expect(screen.getByText("هنوز زیر مجموعه‌ای برای این مجموعه انتخاب نشده است.")).toBeInTheDocument();
+    expect(screen.getByText("هنوز زیر مجموعه‌ای برای این مجموعه انتخاب نشده است")).toBeInTheDocument();
   });
 });
 

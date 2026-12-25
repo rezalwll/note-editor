@@ -353,7 +353,7 @@ export function GlobalSearchOverlay() {
         >
           {!query.trim() ? (
             <div className="rounded-2xl border border-dashed border-[#dbe4f0] bg-white px-4 py-8 text-center text-sm text-[#6b7280]">
-              با `Ctrl+K` یا دکمه جست‌وجو از هرجای برنامه سریع‌تر به نتیجه برسید.
+              با `Ctrl+K` یا دکمه جست‌وجو از هرجای برنامه سریع‌تر به نتیجه برسید
             </div>
           ) : shouldShowLoading ? (
             <div className="flex items-center justify-center gap-2 rounded-2xl bg-white px-4 py-8 text-sm text-[#4b5d87]">
@@ -362,7 +362,7 @@ export function GlobalSearchOverlay() {
             </div>
           ) : visibleCount === 0 ? (
             <div className="rounded-2xl border border-dashed border-[#dbe4f0] bg-white px-4 py-8 text-center text-sm text-[#6b7280]">
-              نتیجه‌ای برای این جست‌وجو پیدا نشد.
+              نتیجه‌ای برای این جست‌وجو پیدا نشد
             </div>
           ) : (
             <div
@@ -431,7 +431,7 @@ export function GlobalSearchOverlay() {
             <div className="mt-3 grid gap-2 text-center">
               {loadMoreError ? (
                 <div role="alert" className="text-xs text-[#a33f4d]">
-                  بارگذاری نتایج بیشتر ناموفق بود. دوباره تلاش کنید.
+                  بارگذاری نتایج بیشتر ناموفق بود، دوباره تلاش کنید
                 </div>
               ) : null}
               <button

@@ -51,7 +51,7 @@ test("exposes the site identity, sitemap, and public SEO pages", async ({ page }
   ]);
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByRole("link", { name: "دربارهٔ نوتاوا", exact: true }).click();
+  await page.getByRole("link", { name: "درباره نوتاوا", exact: true }).click();
   await expect(page.getByRole("heading", { name: "نوتاوا، دفتر یادداشت شخصی فارسی" })).toBeVisible();
   await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute(
     "href",

@@ -50,8 +50,8 @@ export function getAuthHelpText() {
   const supportEmail = getSupportEmail();
 
   return supportEmail
-    ? `اگر ایمیل را ندیدید، پوشه Spam را هم بررسی کنید. در صورت نیاز با ${supportEmail} تماس بگیرید.`
-    : "اگر ایمیل را ندیدید، پوشه Spam را هم بررسی کنید.";
+    ? `اگر ایمیل را ندیدید، پوشه Spam را هم بررسی کنید، در صورت نیاز با ${supportEmail} تماس بگیرید`
+    : "اگر ایمیل را ندیدید، پوشه Spam را هم بررسی کنید";
 }
 
 function buildAppUrl(pathname: string) {

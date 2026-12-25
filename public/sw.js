@@ -1,4 +1,4 @@
-const STATIC_CACHE = "notava-static-v2";
+const STATIC_CACHE = "notava-static-v3";
 const STATIC_ASSETS = [
   "/offline.html",
   "/brand/notava-logo.png",

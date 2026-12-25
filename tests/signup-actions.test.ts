@@ -102,7 +102,7 @@ describe("signup actions", () => {
     vi.clearAllMocks();
     mocks.headers.mockResolvedValue({ get: vi.fn(() => null) });
     mocks.getAuthHelpText.mockReturnValue(
-      "اگر ایمیل را ندیدید، پوشه Spam را هم بررسی کنید.",
+      "اگر ایمیل را ندیدید، پوشه Spam را هم بررسی کنید",
     );
     mocks.getUserByEmail.mockResolvedValue(null);
     mocks.getUserByUsername.mockResolvedValue(null);
@@ -216,7 +216,7 @@ describe("signup actions", () => {
 
     await expect(resendSignupVerificationCodeAction({}, formData)).resolves.toEqual({
       success:
-        "کد تایید ارسال شد. اگر ایمیل را ندیدید، پوشه Spam را هم بررسی کنید.",
+        "کد تایید ارسال شد، اگر ایمیل را ندیدید، پوشه Spam را هم بررسی کنید",
       email: "hello@example.com",
     });
 

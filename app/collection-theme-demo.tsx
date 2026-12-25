@@ -47,10 +47,10 @@ export function CollectionThemeDemo() {
           <Palette size={20} />
         </span>
         <h3>هر مجموعه، حال‌وهوای خودش رو داره</h3>
-        <p>برای هر مجموعه یه رنگ انتخاب کن تا با یه نگاه پیداش کنی.</p>
+        <p>برای هر مجموعه یه رنگ انتخاب کن تا با یه نگاه پیداش کنی</p>
         <fieldset className={styles.palette}>
           <legend>
-            رنگ مجموعهٔ «{collection.name}»
+            رنگ مجموعه «{collection.name}»
             <span>{theme.label}</span>
           </legend>
           {palette.map((key) => {

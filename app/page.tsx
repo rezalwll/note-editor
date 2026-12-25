@@ -28,7 +28,7 @@ import styles from "./landing.module.css";
 
 const title = "نوتاوا | دفتر یادداشت فارسی برای موبایل و دسکتاپ";
 const description =
-  "با نوتاوا، دفتر یادداشت فارسی آنلاین، متن و تصویر را آزادانه بچینید، یادداشت‌ها را در مجموعه‌ها مرتب کنید و روی موبایل و دسکتاپ ادامه دهید.";
+  "با نوتاوا، دفتر یادداشت فارسی آنلاین، متن و تصویر را آزادانه بچینید، یادداشت‌ها را در مجموعه‌ها مرتب کنید و روی موبایل و دسکتاپ ادامه دهید";
 
 export const metadata: Metadata = {
   title,
@@ -102,7 +102,8 @@ export default function LandingPage() {
               <span>دفتر یادداشت فارسی</span>
             </h1>
             <p className={styles.heroLead}>
-              یک جای آرام برای فکرهای شلوغ. یادداشت‌هایت را بنویس، مرتب کن و روی موبایل یا دسکتاپ ادامه بده.
+              یک جای آرام برای فکرهای شلوغ<br />
+              یادداشت‌هایت را بنویس، مرتب کن و روی موبایل یا دسکتاپ ادامه بده
             </p>
             <div className={styles.heroActions}>
               <Link href="/signup" className={styles.primaryCta}>
@@ -155,8 +156,8 @@ export default function LandingPage() {
         <section className={styles.featuresSection} id="features">
           <SectionHeading
             eyebrow="چیزهایی که کار رو راحت می‌کنن"
-            title="نوشتن و مرتب‌کردن قرار نیست سخت باشه."
-            description="نوتاوا ابزارهاش رو آماده کرده تا تو فقط روی فکرهات تمرکز کنی و فضای خودت رو همون‌طور که دوست داری بچینی."
+            title="نوشتن و مرتب‌کردن قرار نیست سخت باشه"
+            description="نوتاوا ابزارهاش رو آماده کرده تا تو فقط روی فکرهات تمرکز کنی و فضای خودت رو همون‌طور که دوست داری بچینی"
           />
 
           <div className={styles.bentoGrid}>
@@ -166,7 +167,7 @@ export default function LandingPage() {
                 <h3>صفحه‌ات رو هرجور دوست داری بچین</h3>
                 <p>
                   متن، تصویر و فهرست کارها رو جداگانه بچین؛ جابه‌جاشون کن،
-                  اندازه‌شون بده و صفحه رو شبیه فکر خودت بساز.
+                  اندازه‌شون بده و صفحه رو شبیه فکر خودت بساز
                 </p>
               </div>
               <Image
@@ -181,12 +182,12 @@ export default function LandingPage() {
               <div className={styles.featureCopy}>
                 <span className={`${styles.featureIcon} ${styles.mintIcon}`}><FolderOpen size={20} /></span>
                 <h3>هر چیزی جای خودش</h3>
-                <p>پروژه‌های بزرگ و یادداشت‌های روزانه‌ات رو همون‌طور که دوست داری مرتب کن.</p>
+                <p>پروژه‌های بزرگ و یادداشت‌های روزانه‌ات رو همون‌طور که دوست داری مرتب کن</p>
               </div>
               <Image
                 className={styles.featurePreview}
                 src={structurePreview}
-                alt="تب سفرها در مجموعهٔ شخصی با صفحه‌های سفر به ماسال، فهرست وسایل سفر و هزینه‌های اقامت"
+                alt="تب سفرها در مجموعه شخصی با صفحه‌های سفر به ماسال، فهرست وسایل سفر و هزینه‌های اقامت"
                 unoptimized
               />
             </article>
@@ -195,7 +196,7 @@ export default function LandingPage() {
               <div className={styles.featureCopy}>
                 <span className={`${styles.featureIcon} ${styles.skyIcon}`}><Search size={20} /></span>
                 <h3>دنبالش می‌گردی؟ پیداش می‌کنی</h3>
-                <p>توی عنوان، متن، برچسب‌ها و فایل‌ها بگرد و مستقیم برو سراغ همون صفحه.</p>
+                <p>توی عنوان، متن، برچسب‌ها و فایل‌ها بگرد و مستقیم برو سراغ همون صفحه</p>
               </div>
               <Image
                 className={styles.featurePreview}
@@ -214,10 +215,10 @@ export default function LandingPage() {
         <section className={styles.securitySection} id="security">
           <div className={styles.securityGlow} aria-hidden="true" />
           <div className={styles.securityCopy}>
-            <h2>یادداشت‌های تو، مال خودت می‌مونن.</h2>
+            <h2>یادداشت‌های تو، مال خودت می‌مونن</h2>
             <p>
               با قفل الگویی، کنترل تعارض‌ها و ابزارهای پشتیبان، خیالت از بابت
-              یادداشت‌هات راحت‌تره.
+              یادداشت‌هات راحت‌تره
             </p>
             <ul>
               <li><Check size={16} /> قفل جداگانه برای ورود سریع و امن</li>
@@ -229,7 +230,7 @@ export default function LandingPage() {
           <Image
             className={styles.securityVisual}
             src={lockPreview}
-            alt="صفحهٔ قفل نوتاوا با شبکهٔ ۹ نقطه‌ای برای رسم الگوی ورود"
+            alt="صفحه قفل نوتاوا با شبکه ۹ نقطه‌ای برای رسم الگوی ورود"
             unoptimized
           />
         </section>
@@ -237,21 +238,21 @@ export default function LandingPage() {
         <section className={styles.questionsSection} id="questions">
           <SectionHeading
             eyebrow="چند سؤال کوتاه"
-            title="قبل از شروع شاید این‌ها به کارت بیاد."
-            description="چند جواب ساده برای سؤال‌هایی که ممکنه موقع شروع داشته باشی."
+            title="قبل از شروع شاید این‌ها به کارت بیاد"
+            description="چند جواب ساده برای سؤال‌هایی که ممکنه موقع شروع داشته باشی"
           />
           <div className={styles.faqList}>
             <details>
               <summary>می‌تونم نوتاوا رو روی موبایل نصب کنم؟ <Plus size={19} /></summary>
-              <p>بله، نوتاوا یک وب‌اپ نصب‌شدنیه و روی موبایل و دسکتاپ خوب کار می‌کنه.</p>
+              <p>بله، نوتاوا یک وب‌اپ نصب‌شدنیه و روی موبایل و دسکتاپ خوب کار می‌کنه</p>
             </details>
             <details>
               <summary>می‌تونم از کارهام نسخه‌ی پشتیبان بگیرم؟ <Plus size={19} /></summary>
-              <p>از تنظیمات، فضای کارت رو به‌صورت فایل بگیر و هر وقت خواستی دوباره برش گردون.</p>
+              <p>از تنظیمات، فضای کارت رو به‌صورت فایل بگیر و هر وقت خواستی دوباره برش گردون</p>
             </details>
             <details>
               <summary>اگه هم‌زمان روی دو دستگاه تغییر بدم چی؟ <Plus size={19} /></summary>
-              <p>اگر تغییرها با هم قاطی بشن، هر دو نسخه رو نشونت می‌دیم تا خودت تصمیم بگیری.</p>
+              <p>اگر تغییرها با هم قاطی بشن، هر دو نسخه رو نشونت می‌دیم تا خودت تصمیم بگیری</p>
             </details>
           </div>
         </section>
@@ -264,8 +265,8 @@ export default function LandingPage() {
           </div>
           <div className={styles.finalCtaCopy}>
             <span className={styles.eyebrow}>فکر بعدی همین نزدیکی‌هاست</span>
-            <h2>براش یه جا درست کن.</h2>
-            <p>فضای نوتاوا رو بساز و اولین صفحه‌ات رو همون‌طور که دوست داری راه بنداز.</p>
+            <h2>براش یه جا درست کن</h2>
+            <p>فضای نوتاوا رو بساز و اولین صفحه‌ات رو همون‌طور که دوست داری راه بنداز</p>
             <div className={styles.heroActions}>
               <Link href="/signup" className={styles.primaryCta}>بزن بریم <ArrowLeft size={19} /></Link>
               <Link href="/login" className={styles.secondaryCta}>ورود به حساب</Link>

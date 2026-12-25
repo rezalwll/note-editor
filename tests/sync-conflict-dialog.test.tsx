@@ -76,7 +76,7 @@ describe("SyncConflictDialog", () => {
       />,
     );
 
-    expect(await screen.findByText("تعارض حل‌نشده‌ای وجود ندارد.")).toBeInTheDocument();
+    expect(await screen.findByText("تعارض حل‌نشده‌ای وجود ندارد")).toBeInTheDocument();
     expect(onCountChange).toHaveBeenCalledWith(0);
 
     fireEvent.keyDown(window, { key: "Enter" });
@@ -116,7 +116,7 @@ describe("SyncConflictDialog", () => {
       <SyncConflictDialog userId="user-1" open onClose={vi.fn()} />,
     );
     expect(
-      await screen.findByText("خواندن اختلاف‌های همگام‌سازی انجام نشد."),
+      await screen.findByText("خواندن اختلاف‌های همگام‌سازی انجام نشد"),
     ).toBeInTheDocument();
     first.unmount();
 
@@ -168,7 +168,7 @@ describe("SyncConflictDialog", () => {
         content.includes("متن محلی"),
       ),
     ).toBeInTheDocument();
-    expect(screen.getByText("اطلاعات این نسخه در دسترس نیست.")).toBeInTheDocument();
+    expect(screen.getByText("اطلاعات این نسخه در دسترس نیست")).toBeInTheDocument();
     expect(screen.getByText("صفحه خالی")).toBeInTheDocument();
     expect(screen.getAllByText("صفحه بدون عنوان")).toHaveLength(2);
     expect(
@@ -196,7 +196,7 @@ describe("SyncConflictDialog", () => {
 
     expect(
       await screen.findByText(
-        "این مورد در سرور برای همیشه حذف شده است و نسخه‌ای برای جایگزینی وجود ندارد.",
+        "این مورد در سرور برای همیشه حذف شده است و نسخه‌ای برای جایگزینی وجود ندارد",
       ),
     ).toBeInTheDocument();
     expect(
@@ -276,7 +276,7 @@ describe("SyncConflictDialog", () => {
 
     expect(
       await screen.findByText(
-        "حل اختلاف انجام نشد. اگر این مورد از نسخه‌های قدیمی باقی مانده، از گزینه «پاک‌کردن موارد قدیمی» استفاده کنید.",
+        "حل اختلاف انجام نشد، اگر این مورد از نسخه‌های قدیمی باقی مانده، از گزینه «پاک‌کردن موارد قدیمی» استفاده کنید",
       ),
     ).toBeInTheDocument();
     await waitFor(() => expect(button).toBeEnabled());
@@ -375,7 +375,7 @@ describe("SyncConflictDialog", () => {
 
     expect(
       await screen.findByText(
-        "پاک‌سازی اختلاف‌های قدیمی انجام نشد. دوباره تلاش کنید.",
+        "پاک‌سازی اختلاف‌های قدیمی انجام نشد، دوباره تلاش کنید",
       ),
     ).toBeInTheDocument();
     expect(screen.getByTestId("conflict-confirm-discard-all")).toBeEnabled();

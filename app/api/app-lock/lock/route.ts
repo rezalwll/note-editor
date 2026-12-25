@@ -7,7 +7,7 @@ export async function POST() {
   const user = await requireAuthenticatedUser();
   if (!user.appLockPatternHash) {
     return NextResponse.json(
-      { error: "ابتدا یک الگوی قفل تعریف کنید." },
+      { error: "ابتدا یک الگوی قفل تعریف کنید" },
       { status: 409 },
     );
   }

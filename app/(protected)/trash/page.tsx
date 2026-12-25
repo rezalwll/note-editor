@@ -14,7 +14,7 @@ export default function TrashEmptyPage() {
           </h1>
           <p className="mt-3 text-sm leading-7 text-[#6b7280]">
             همه موارد حذف‌شده پاک شده‌اند و در حال حاضر چیزی در سطل بازیافت
-            وجود ندارد.
+            وجود ندارد
           </p>
         </div>
       </div>

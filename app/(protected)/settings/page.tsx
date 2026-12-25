@@ -55,8 +55,8 @@ export default async function SettingsPage() {
           </div>
           {user.mustChangePassword ? (
             <div className="mt-4 rounded-[20px] border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-              این حساب هنوز از مسیر رمز اولیه استفاده می‌کند. قبل از استفاده‌ی اشتراکی،
-              رمز عبور را از بخش پایین تغییر دهید.
+              این حساب هنوز از مسیر رمز اولیه استفاده می‌کند، قبل از استفاده‌ی اشتراکی،
+              رمز عبور را از بخش پایین تغییر دهید
             </div>
           ) : null}
         </section>

@@ -110,7 +110,7 @@ export default async function AdminDashboardPage() {
           <div className="flex items-center justify-between">
             <div>
               <h2 className="font-bold text-slate-900">روند بازدید ۳۰ روز اخیر</h2>
-              <p className="mt-1 text-xs text-slate-500">فقط مسیر صفحه ثبت می‌شود؛ محتوای یادداشت‌ها ثبت نمی‌شود.</p>
+              <p className="mt-1 text-xs text-slate-500">فقط مسیر صفحه ثبت می‌شود؛ محتوای یادداشت‌ها ثبت نمی‌شود</p>
             </div>
             <Eye className="h-5 w-5 text-indigo-500" />
           </div>
@@ -134,7 +134,7 @@ export default async function AdminDashboardPage() {
             </div>
           ) : (
             <p className="mt-6 rounded-2xl bg-slate-50 px-4 py-12 text-center text-sm text-slate-500">
-              داده استفاده از این پس به‌صورت روزانه نمایش داده می‌شود.
+              داده استفاده از این پس به‌صورت روزانه نمایش داده می‌شود
             </p>
           )}
         </article>
@@ -160,7 +160,7 @@ export default async function AdminDashboardPage() {
                 </div>
               ))
             ) : (
-              <p className="text-sm text-slate-500">هنوز داده‌ای ثبت نشده است.</p>
+              <p className="text-sm text-slate-500">هنوز داده‌ای ثبت نشده است</p>
             )}
           </div>
         </article>
@@ -197,7 +197,7 @@ export default async function AdminDashboardPage() {
             </Link>
           ))}
           {!data.recentTickets.length ? (
-            <p className="py-8 text-center text-sm text-slate-500">پیام پشتیبانی جدیدی وجود ندارد.</p>
+            <p className="py-8 text-center text-sm text-slate-500">پیام پشتیبانی جدیدی وجود ندارد</p>
           ) : null}
         </div>
       </section>

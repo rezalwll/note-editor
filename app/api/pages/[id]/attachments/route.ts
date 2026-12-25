@@ -20,21 +20,21 @@ export async function POST(request: Request, { params }: RouteProps) {
   });
 
   if (!page || page.archived || page.notebook.archived) {
-    return NextResponse.json({ error: "صفحه پیدا نشد." }, { status: 404 });
+    return NextResponse.json({ error: "صفحه پیدا نشد" }, { status: 404 });
   }
 
   const formData = await request.formData();
   const file = formData.get("file");
 
   if (!(file instanceof File)) {
-    return NextResponse.json({ error: "هیچ فایلی بارگذاری نشده است." }, { status: 400 });
+    return NextResponse.json({ error: "هیچ فایلی بارگذاری نشده است" }, { status: 400 });
   }
 
   const inspectedFile = await inspectUpload(file);
 
   if (!inspectedFile) {
     return NextResponse.json(
-      { error: "فقط فایل‌های تصویری و PDF مجاز هستند." },
+      { error: "فقط فایل‌های تصویری و PDF مجاز هستند" },
       { status: 400 },
     );
   }
@@ -43,7 +43,7 @@ export async function POST(request: Request, { params }: RouteProps) {
 
   if (file.size > maxBytes) {
     return NextResponse.json(
-      { error: `حجم فایل از ${env.MAX_UPLOAD_SIZE_MB} مگابایت بیشتر است.` },
+      { error: `حجم فایل از ${env.MAX_UPLOAD_SIZE_MB} مگابایت بیشتر است` },
       { status: 400 },
     );
   }

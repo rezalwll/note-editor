@@ -120,7 +120,7 @@ export function MobileHomeDashboard({
             <FileText className="mx-auto h-9 w-9 text-[#8c82f4]" />
             <h2 className="mt-3 text-base font-bold text-[#23324d]">اولین صفحه‌ات را بساز</h2>
             <p className="mt-1 text-sm text-[#7f8799]">
-              از دکمهٔ ساخت در پایین صفحه شروع کن.
+              از دکمه ساخت در پایین صفحه شروع کن
             </p>
           </section>
         )}
@@ -195,7 +195,7 @@ export function MobileHomeDashboard({
               })
             ) : (
               <div className="rounded-[22px] border border-dashed border-[#d8d9f7] bg-white p-6 text-center text-sm text-[#7f8799]">
-                هنوز مجموعه‌ای نداری.
+                هنوز مجموعه‌ای نداری
               </div>
             )}
           </div>

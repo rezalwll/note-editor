@@ -86,8 +86,8 @@ export default function GlobalError({
               lineHeight: 2,
             }}
           >
-            ارتباط با برنامه قطع شد یا خطایی پیش آمد. اطلاعات شما حذف نشده
-            است؛ دوباره تلاش کنید.
+            ارتباط با برنامه قطع شد یا خطایی پیش آمد، اطلاعات شما حذف نشده
+            است؛ دوباره تلاش کنید
           </p>
           {error.digest ? (
             <p style={{ margin: "8px 0 0", color: "#98a2b3", fontSize: 12 }}>
@@ -129,7 +129,7 @@ export default function GlobalError({
                 textDecoration: "none",
               }}
             >
-              صفحهٔ اصلی
+              صفحه اصلی
             </Link>
           </div>
         </main>

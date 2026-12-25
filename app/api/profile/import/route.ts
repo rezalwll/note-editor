@@ -21,14 +21,14 @@ export async function POST(request: Request) {
 
   if (!(archive instanceof File)) {
     return NextResponse.json(
-      { error: "یک آرشیو برای درون‌ریزی انتخاب کنید." },
+      { error: "یک آرشیو برای درون‌ریزی انتخاب کنید" },
       { status: 400 },
     );
   }
 
   if (archive.size > MAX_WORKSPACE_ARCHIVE_BYTES) {
     return NextResponse.json(
-      { error: "حجم فایل آرشیو بیشتر از حد مجاز است." },
+      { error: "حجم فایل آرشیو بیشتر از حد مجاز است" },
       { status: 413 },
     );
   }
@@ -43,7 +43,7 @@ export async function POST(request: Request) {
         error:
           error instanceof Error
             ? error.message
-            : "خواندن آرشیو فضای کاری ممکن نشد.",
+            : "خواندن آرشیو فضای کاری ممکن نشد",
       },
       { status: 400 },
     );
@@ -60,7 +60,7 @@ export async function POST(request: Request) {
         });
 
         if (existing && existing.userId !== user.id) {
-          throw new Error("یکی از مجموعه‌های این آرشیو متعلق به حساب دیگری است.");
+          throw new Error("یکی از مجموعه‌های این آرشیو متعلق به حساب دیگری است");
         }
 
         if (existing) {
@@ -89,7 +89,7 @@ export async function POST(request: Request) {
         const groupId = notebook.groupId;
 
         if (!groupId) {
-          throw new Error("یکی از دفترهای آرشیو، دسته‌ی معتبر ندارد.");
+          throw new Error("یکی از دفترهای آرشیو، دسته‌ی معتبر ندارد");
         }
 
         const existing = await tx.notebook.findUnique({
@@ -98,7 +98,7 @@ export async function POST(request: Request) {
         });
 
         if (existing && existing.userId !== user.id) {
-          throw new Error("یکی از زیر مجموعه‌های این آرشیو متعلق به حساب دیگری است.");
+          throw new Error("یکی از زیر مجموعه‌های این آرشیو متعلق به حساب دیگری است");
         }
 
         if (existing) {
@@ -143,7 +143,7 @@ export async function POST(request: Request) {
         });
 
         if (existing && existing.userId !== user.id) {
-          throw new Error("یکی از صفحه‌های این آرشیو متعلق به حساب دیگری است.");
+          throw new Error("یکی از صفحه‌های این آرشیو متعلق به حساب دیگری است");
         }
 
         if (existing) {
@@ -196,7 +196,7 @@ export async function POST(request: Request) {
         });
 
         if (existing && existing.userId !== user.id) {
-          throw new Error("یکی از فایل‌های این آرشیو متعلق به حساب دیگری است.");
+          throw new Error("یکی از فایل‌های این آرشیو متعلق به حساب دیگری است");
         }
 
         if (existing) {
@@ -231,7 +231,7 @@ export async function POST(request: Request) {
         const bytes = attachmentFiles.get(attachment.id);
 
         if (!bytes) {
-          throw new Error(`داده‌ی فایل «${attachment.fileName}» پیدا نشد.`);
+          throw new Error(`داده‌ی فایل «${attachment.fileName}» پیدا نشد`);
         }
 
         await writeUploadBuffer(attachment.storageKey, bytes);
@@ -243,7 +243,7 @@ export async function POST(request: Request) {
         error:
           error instanceof Error
             ? error.message
-            : "درون‌ریزی آرشیو فضای کاری انجام نشد.",
+            : "درون‌ریزی آرشیو فضای کاری انجام نشد",
       },
       { status: 400 },
     );

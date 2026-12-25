@@ -38,14 +38,14 @@ export function AppLockButton({
       });
       const result = (await response.json()) as { error?: string };
       if (!response.ok) {
-        setError(result.error ?? "قفل‌کردن برنامه ممکن نشد.");
+        setError(result.error ?? "قفل‌کردن برنامه ممکن نشد");
         return;
       }
       window.location.assign(
         `/lock?returnTo=${encodeURIComponent(getReturnPath())}`,
       );
     } catch {
-      setError("ارتباط با سرور برقرار نشد.");
+      setError("ارتباط با سرور برقرار نشد");
     } finally {
       setBusy(false);
     }
@@ -57,7 +57,7 @@ export function AppLockButton({
     setError(
       recoveryAvailable
         ? ""
-        : "برای فعال‌کردن قفل و امکان بازیابی، ابتدا ایمیل حساب را در تنظیمات ثبت کنید.",
+        : "برای فعال‌کردن قفل و امکان بازیابی، ابتدا ایمیل حساب را در تنظیمات ثبت کنید",
     );
     setSetupOpen(true);
   }
@@ -72,7 +72,7 @@ export function AppLockButton({
 
   async function completeSetup(points: number[]) {
     if (points.length < MIN_PATTERN_LENGTH) {
-      setError("الگو باید حداقل چهار نقطه داشته باشد.");
+      setError("الگو باید حداقل چهار نقطه داشته باشد");
       setPattern([]);
       return;
     }
@@ -83,7 +83,7 @@ export function AppLockButton({
       return;
     }
     if (points.join("-") !== firstPattern.join("-")) {
-      setError("تکرار الگو یکسان نبود؛ دوباره رسم کنید.");
+      setError("تکرار الگو یکسان نبود؛ دوباره رسم کنید");
       setPattern([]);
       return;
     }
@@ -98,7 +98,7 @@ export function AppLockButton({
       });
       const result = (await response.json()) as { error?: string };
       if (!response.ok) {
-        setError(result.error ?? "ثبت الگو ممکن نشد.");
+        setError(result.error ?? "ثبت الگو ممکن نشد");
         setPattern([]);
         return;
       }
@@ -106,7 +106,7 @@ export function AppLockButton({
         `/lock?returnTo=${encodeURIComponent(getReturnPath())}`,
       );
     } catch {
-      setError("ارتباط با سرور برقرار نشد.");
+      setError("ارتباط با سرور برقرار نشد");
       setPattern([]);
     } finally {
       setBusy(false);
@@ -168,8 +168,8 @@ export function AppLockButton({
                   </h2>
                   <p className="mt-2 text-sm leading-7 text-[#7080a3]">
                     {firstPattern
-                      ? "برای تأیید، همان مسیر را یک‌بار دیگر رسم کنید."
-                      : "حداقل چهار نقطه را بدون برداشتن انگشت یا نشانگر به هم وصل کنید."}
+                      ? "برای تأیید، همان مسیر را یک‌بار دیگر رسم کنید"
+                      : "حداقل چهار نقطه را بدون برداشتن انگشت یا نشانگر به هم وصل کنید"}
                   </p>
                 </div>
 
@@ -191,7 +191,7 @@ export function AppLockButton({
                     </p>
                   ) : (
                     <p className="text-xs text-[#8793ad]">
-                      برای شروع دوباره، از هر نقطه‌ای رسم را آغاز کنید.
+                      برای شروع دوباره، از هر نقطه‌ای رسم را آغاز کنید
                     </p>
                   )}
                 </div>

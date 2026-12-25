@@ -554,7 +554,7 @@ export function NoteEditor({
 
             {blocks.length === 0 ? (
               <div className="px-4 py-8 text-right text-sm text-[#8b8b8b] md:px-[48px]">
-                روی هرجای صفحه کلیک کنید و نوشتن را شروع کنید.
+                روی هرجای صفحه کلیک کنید و نوشتن را شروع کنید
               </div>
             ) : null}
           </div>

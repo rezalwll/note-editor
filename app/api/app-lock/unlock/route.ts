@@ -17,14 +17,14 @@ export async function POST(request: Request) {
 
   if (!user.appLockPatternHash) {
     return NextResponse.json(
-      { error: "قفل برنامه برای این حساب فعال نیست." },
+      { error: "قفل برنامه برای این حساب فعال نیست" },
       { status: 409 },
     );
   }
   const patternHash = user.appLockPatternHash;
   if (!pattern) {
     return NextResponse.json(
-      { error: "یک الگوی معتبر رسم کنید." },
+      { error: "یک الگوی معتبر رسم کنید" },
       { status: 400 },
     );
   }
@@ -33,7 +33,7 @@ export async function POST(request: Request) {
   if (user.appLockBlockedUntil && user.appLockBlockedUntil > now) {
     return NextResponse.json(
       {
-        error: "تلاش‌های ناموفق بیش از حد بوده است. کمی بعد دوباره تلاش کنید.",
+        error: "تلاش‌های ناموفق بیش از حد بوده است، کمی بعد دوباره تلاش کنید",
         retryAfterMs: user.appLockBlockedUntil.getTime() - now.getTime(),
       },
       { status: 429 },
@@ -70,8 +70,8 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error: shouldBlock
-          ? "تعداد تلاش‌ها بیش از حد شد. پانزده دقیقه بعد دوباره امتحان کنید."
-          : "الگوی واردشده درست نیست.",
+          ? "تعداد تلاش‌ها بیش از حد شد، پانزده دقیقه بعد دوباره امتحان کنید"
+          : "الگوی واردشده درست نیست",
         remainingAttempts: Math.max(
           0,
           APP_LOCK_MAX_ATTEMPTS - failedUser.appLockFailedAttempts,

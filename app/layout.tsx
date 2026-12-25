@@ -32,7 +32,7 @@ const iranYekanSerif = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(NOTAVA_ORIGIN),
   title: "نوتاوا",
-  description: "فضای خصوصی notava برای یادداشت‌ها، مجموعه‌ها، زیر مجموعه‌ها و صفحه‌های شخصی است.",
+  description: "فضای خصوصی notava برای یادداشت‌ها، مجموعه‌ها، زیر مجموعه‌ها و صفحه‌های شخصی است",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,

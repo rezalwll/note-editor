@@ -68,7 +68,7 @@ export function MobileCreateMenu({
         <div className="mb-3 flex items-center justify-between" dir="rtl">
           <div>
             <h2 className="text-base font-bold text-[#23324d]">چه چیزی می‌سازی؟</h2>
-            <p className="mt-0.5 text-xs text-[#8a92a4]">مقصد بر اساس فضای فعلی انتخاب می‌شود.</p>
+            <p className="mt-0.5 text-xs text-[#8a92a4]">مقصد بر اساس فضای فعلی انتخاب می‌شود</p>
           </div>
           <button
             type="button"

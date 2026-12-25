@@ -67,7 +67,7 @@ export function ResetPasswordForm({
         ثبت رمز عبور جدید
       </SubmitButton>
       <p className="text-center text-sm leading-7 text-stone-600">
-        اگر لینک کار نکرد یا منقضی شد، دوباره درخواست بازیابی بدهید.
+        اگر لینک کار نکرد یا منقضی شد، دوباره درخواست بازیابی بدهید
         {supportEmail ? (
           <>
             {" "}
@@ -75,7 +75,7 @@ export function ResetPasswordForm({
             <a href={`mailto:${supportEmail}`} className="font-medium text-amber-700 hover:text-amber-800">
               پشتیبانی
             </a>{" "}
-            تماس بگیرید.
+            تماس بگیرید
           </>
         ) : null}
       </p>

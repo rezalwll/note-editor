@@ -97,12 +97,12 @@ export default async function AdminSupportTicketPage({
             <SupportReplyForm ticketId={ticket.id} admin />
             {ticket.user.email ? (
               <p className="mt-2 text-xs text-slate-400">
-                پس از پاسخ، یک اعلان ایمیلی هم برای کاربر ارسال می‌شود.
+                پس از پاسخ، یک اعلان ایمیلی هم برای کاربر ارسال می‌شود
               </p>
             ) : null}
           </div>
         ) : (
-          <p className="rounded-2xl bg-slate-100 px-4 py-3 text-sm text-slate-600">این گفت‌وگو بسته شده است.</p>
+          <p className="rounded-2xl bg-slate-100 px-4 py-3 text-sm text-slate-600">این گفت‌وگو بسته شده است</p>
         )}
       </article>
 

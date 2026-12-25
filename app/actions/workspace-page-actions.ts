@@ -72,13 +72,13 @@ export async function reorderPagesInlineAction(
   const parsedPageIds = z.array(z.string().cuid()).min(1).safeParse(pageIds);
 
   if (!parsedNotebookId.success || !parsedPageIds.success) {
-    return { error: "ترتیب صفحه‌ها معتبر نیست." };
+    return { error: "ترتیب صفحه‌ها معتبر نیست" };
   }
 
   const notebook = await getOwnedNotebook(user.id, parsedNotebookId.data);
 
   if (!notebook || notebook.archived || notebook.deletedAt) {
-    return { error: "زیر مجموعه پیدا نشد." };
+    return { error: "زیر مجموعه پیدا نشد" };
   }
 
   const pages = await prisma.page.findMany({
@@ -92,7 +92,7 @@ export async function reorderPagesInlineAction(
   });
 
   if (pages.length !== parsedPageIds.data.length) {
-    return { error: "صفحه پیدا نشد." };
+    return { error: "صفحه پیدا نشد" };
   }
 
   await prisma.$transaction(
@@ -118,7 +118,7 @@ export async function movePagesToNotebookInlineAction(
   const parsedNotebookId = z.string().cuid().safeParse(notebookId);
 
   if (!parsedPageIds.success || !parsedNotebookId.success) {
-    return { error: "انتخاب صفحه یا زیرمجموعه معتبر نیست." };
+    return { error: "انتخاب صفحه یا زیرمجموعه معتبر نیست" };
   }
 
   const result = await prisma.$transaction(async (transaction) => {
@@ -220,7 +220,7 @@ export async function movePagesToNotebookInlineAction(
   });
 
   if (!result) {
-    return { error: "صفحه یا زیرمجموعهٔ مقصد پیدا نشد." };
+    return { error: "صفحه یا زیرمجموعه مقصد پیدا نشد" };
   }
 
   for (const sourceNotebookId of result.sourceNotebookIds) {
@@ -268,7 +268,7 @@ export async function createPageInlineAction(notebookId: string, title: string) 
   });
 
   if (!parsed.success) {
-    return { error: "عنوان صفحه الزامی است." };
+    return { error: "عنوان صفحه الزامی است" };
   }
 
   const page = await createPageInActiveNotebook(
@@ -277,7 +277,7 @@ export async function createPageInlineAction(notebookId: string, title: string) 
     parsed.data.title,
   );
   if (!page) {
-    return { error: "زیر مجموعه پیدا نشد." };
+    return { error: "زیر مجموعه پیدا نشد" };
   }
 
   revalidatePath(`/notebooks/${parsed.data.notebookId}`);
@@ -308,12 +308,12 @@ export async function archivePageInlineAction(pageId: string) {
   const parsedPageId = z.string().cuid().safeParse(pageId);
 
   if (!parsedPageId.success) {
-    return { error: "صفحه معتبر نیست." };
+    return { error: "صفحه معتبر نیست" };
   }
 
   const result = await movePageToTrash(user.id, parsedPageId.data);
   if (!result) {
-    return { error: "صفحه پیدا نشد." };
+    return { error: "صفحه پیدا نشد" };
   }
 
   revalidatePath(`/notebooks/${result.notebookId}`);
@@ -331,12 +331,12 @@ export async function restorePageInlineAction(pageId: string) {
   const parsedPageId = z.string().cuid().safeParse(pageId);
 
   if (!parsedPageId.success) {
-    return { error: "صفحه معتبر نیست." };
+    return { error: "صفحه معتبر نیست" };
   }
 
   const result = await restorePageFromTrash(user.id, parsedPageId.data);
   if (!result) {
-    return { error: "زیر مجموعه اصلی صفحه پیدا نشد." };
+    return { error: "زیر مجموعه اصلی صفحه پیدا نشد" };
   }
 
   revalidatePath(`/notebooks/${result.notebookId}`);
@@ -350,12 +350,12 @@ export async function deletePagePermanentlyInlineAction(pageId: string) {
   const parsedPageId = z.string().cuid().safeParse(pageId);
 
   if (!parsedPageId.success) {
-    return { error: "صفحه معتبر نیست." };
+    return { error: "صفحه معتبر نیست" };
   }
 
   const deleted = await deleteTrashPage(user.id, parsedPageId.data);
   if (!deleted) {
-    return { error: "صفحه حذف‌شده پیدا نشد." };
+    return { error: "صفحه حذف‌شده پیدا نشد" };
   }
 
   revalidatePath("/workspace");

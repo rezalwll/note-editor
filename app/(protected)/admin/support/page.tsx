@@ -131,7 +131,7 @@ export default async function AdminSupportPage({
         ))}
         {!tickets.length ? (
           <p className="rounded-2xl bg-slate-50 py-12 text-center text-sm text-slate-500">
-            پیامی مطابق فیلتر پیدا نشد.
+            پیامی مطابق فیلتر پیدا نشد
           </p>
         ) : null}
       </div>

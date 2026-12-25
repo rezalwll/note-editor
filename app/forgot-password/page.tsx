@@ -20,7 +20,7 @@ export default function ForgotPasswordPage() {
               بازیابی رمز عبور
             </h1>
             <p className="text-sm leading-7 text-stone-600">
-              ایمیل حساب خود را وارد کنید تا لینک بازیابی برایتان ارسال شود.
+              ایمیل حساب خود را وارد کنید تا لینک بازیابی برایتان ارسال شود
             </p>
           </div>
           <ForgotPasswordForm supportEmail={getSupportEmail()} />

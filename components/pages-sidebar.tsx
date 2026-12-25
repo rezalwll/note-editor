@@ -564,7 +564,7 @@ export function PagesSidebar({ notebooks }: PagesSidebarProps) {
             disabled={Boolean(activeNotebook.deletedAt)}
             title={
               activeNotebook.deletedAt
-                ? "در زیر مجموعه‌های حذف‌شده نمی‌توان صفحه جدید ساخت."
+                ? "در زیر مجموعه‌های حذف‌شده نمی‌توان صفحه جدید ساخت"
                 : "صفحه جدید"
             }
           >
@@ -869,7 +869,7 @@ export function PagesSidebar({ notebooks }: PagesSidebarProps) {
           {activePages.length === 0 ? (
             <div className="px-3 py-5 text-right">
               <div className="text-xs" style={{ color: activeTheme?.sidebarMuted }}>
-                هنوز صفحه‌ای وجود ندارد.
+                هنوز صفحه‌ای وجود ندارد
               </div>
             </div>
           ) : null}

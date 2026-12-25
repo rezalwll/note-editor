@@ -57,7 +57,7 @@ export function SupportTicketForm() {
           minLength={10}
           maxLength={5000}
           rows={6}
-          placeholder="هرچه جزئیات بیشتری بنویسید، بررسی دقیق‌تر و سریع‌تر انجام می‌شود."
+          placeholder="هرچه جزئیات بیشتری بنویسید، بررسی دقیق‌تر و سریع‌تر انجام می‌شود"
           className="resize-y rounded-2xl border border-slate-200 bg-white px-4 py-3 leading-7 outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
         />
       </label>

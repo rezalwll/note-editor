@@ -179,7 +179,7 @@ export function useNoteEditorClipboard({
       const message =
         payload && "error" in payload && payload.error
           ? payload.error
-          : "بارگذاری تصویر انجام نشد.";
+          : "بارگذاری تصویر انجام نشد";
       throw new Error(message);
     }
 
@@ -235,7 +235,7 @@ export function useNoteEditorClipboard({
         console.error("Failed to upload a pasted image.", error);
         if (isEditorMounted()) {
           setImageUploadError(
-            error instanceof Error ? error.message : "بارگذاری تصویر انجام نشد.",
+            error instanceof Error ? error.message : "بارگذاری تصویر انجام نشد",
           );
         }
       } finally {
@@ -303,7 +303,7 @@ export function useNoteEditorClipboard({
   async function readClipboardContent() {
     const clipboard = navigator.clipboard;
     if (!clipboard) {
-      throw new Error("دسترسی به کلیپ‌بورد در این مرورگر فعال نیست.");
+      throw new Error("دسترسی به کلیپ‌بورد در این مرورگر فعال نیست");
     }
 
     if (typeof clipboard.read === "function") {
@@ -350,7 +350,7 @@ export function useNoteEditorClipboard({
     if (typeof clipboard.readText === "function") {
       return { imageFiles: [], text: await clipboard.readText() };
     }
-    throw new Error("خواندن از کلیپ‌بورد در این مرورگر پشتیبانی نمی‌شود.");
+    throw new Error("خواندن از کلیپ‌بورد در این مرورگر پشتیبانی نمی‌شود");
   }
 
   async function copyTextToClipboard(text: string) {
@@ -360,14 +360,14 @@ export function useNoteEditorClipboard({
 
     try {
       if (!navigator.clipboard?.writeText) {
-        throw new Error("نوشتن در کلیپ‌بورد پشتیبانی نمی‌شود.");
+        throw new Error("نوشتن در کلیپ‌بورد پشتیبانی نمی‌شود");
       }
       await navigator.clipboard.writeText(text);
       setImageUploadError(null);
     } catch (error) {
       console.error("Failed to copy editor text.", error);
       setImageUploadError(
-        error instanceof Error ? error.message : "کپی‌کردن متن انجام نشد.",
+        error instanceof Error ? error.message : "کپی‌کردن متن انجام نشد",
       );
     }
   }
@@ -379,12 +379,12 @@ export function useNoteEditorClipboard({
 
     try {
       if (!navigator.clipboard?.write || typeof ClipboardItem === "undefined") {
-        throw new Error("کپی تصویر در این مرورگر پشتیبانی نمی‌شود.");
+        throw new Error("کپی تصویر در این مرورگر پشتیبانی نمی‌شود");
       }
 
       const response = await fetch(`/api/attachments/${block.attachmentId}`);
       if (!response.ok) {
-        throw new Error("دریافت تصویر برای کپی انجام نشد.");
+        throw new Error("دریافت تصویر برای کپی انجام نشد");
       }
 
       const blob = await response.blob();
@@ -393,7 +393,7 @@ export function useNoteEditorClipboard({
     } catch (error) {
       console.error("Failed to copy an editor image.", error);
       setImageUploadError(
-        error instanceof Error ? error.message : "کپی‌کردن تصویر انجام نشد.",
+        error instanceof Error ? error.message : "کپی‌کردن تصویر انجام نشد",
       );
     }
   }
@@ -513,7 +513,7 @@ export function useNoteEditorClipboard({
       setImageUploadError(
         error instanceof Error
           ? error.message
-          : "پیست‌کردن محتوا انجام نشد.",
+          : "پیست‌کردن محتوا انجام نشد",
       );
     }
   }

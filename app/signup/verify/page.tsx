@@ -44,7 +44,7 @@ export default async function SignupVerifyPage({
           ) : (
             <div className="space-y-4">
               <p className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-7 text-amber-800">
-                ایمیل ثبت‌نام مشخص نیست. دوباره از ابتدا ثبت‌نام را شروع کنید.
+                ایمیل ثبت‌نام مشخص نیست، دوباره از ابتدا ثبت‌نام را شروع کنید
               </p>
               <Link href="/signup" className="font-medium text-amber-700 hover:text-amber-800">
                 بازگشت به ثبت‌نام

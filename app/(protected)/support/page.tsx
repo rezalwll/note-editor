@@ -43,7 +43,7 @@ export default async function SupportPage() {
               <p className="text-xs font-semibold text-indigo-600">ارتباط مستقیم با توسعه‌دهنده</p>
               <h1 className="mt-1 text-2xl font-bold text-slate-900">چه چیزی را بهتر کنیم؟</h1>
               <p className="mt-2 text-sm leading-7 text-slate-500">
-                گزارش مشکل، پیشنهاد قابلیت یا پرسش خود را بفرستید. پاسخ و روند بررسی در همین بخش قابل پیگیری است.
+                گزارش مشکل، پیشنهاد قابلیت یا پرسش خود را بفرستید، پاسخ و روند بررسی در همین بخش قابل پیگیری است
               </p>
             </div>
           </div>
@@ -100,7 +100,7 @@ export default async function SupportPage() {
               <MessageSquareText className="h-10 w-10 text-slate-300" />
               <p className="mt-3 font-semibold text-slate-700">هنوز درخواستی ندارید</p>
               <p className="mt-1 text-sm leading-6 text-slate-500">
-                اولین پیام را از فرم همین صفحه برای ما بفرستید.
+                اولین پیام را از فرم همین صفحه برای ما بفرستید
               </p>
             </div>
           )}

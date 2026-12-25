@@ -227,7 +227,7 @@ describe("workspace mutation actions", () => {
     mocks.notebookFindFirst.mockResolvedValue(null);
 
     await expect(createPageInlineAction(notebookId, "Late page")).resolves.toEqual({
-      error: "زیر مجموعه پیدا نشد.",
+      error: "زیر مجموعه پیدا نشد",
     });
 
     expect(mocks.queryRaw).toHaveBeenCalledOnce();

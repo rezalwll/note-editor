@@ -32,13 +32,13 @@ export async function POST(request: Request) {
 
   if (!code || !pattern) {
     return NextResponse.json(
-      { error: "کد شش‌رقمی و الگوی جدید را کامل وارد کنید." },
+      { error: "کد شش‌رقمی و الگوی جدید را کامل وارد کنید" },
       { status: 400 },
     );
   }
   if (!user.appLockPatternHash) {
     return NextResponse.json(
-      { error: "قفل برنامه برای این حساب فعال نیست." },
+      { error: "قفل برنامه برای این حساب فعال نیست" },
       { status: 409 },
     );
   }
@@ -49,13 +49,13 @@ export async function POST(request: Request) {
   if (!resetCode || resetCode.expiresAt <= new Date()) {
     await prisma.appLockResetCode.deleteMany({ where: { userId: user.id } });
     return NextResponse.json(
-      { error: "کد بازیابی منقضی یا نامعتبر است. کد جدیدی درخواست کنید." },
+      { error: "کد بازیابی منقضی یا نامعتبر است، کد جدیدی درخواست کنید" },
       { status: 410 },
     );
   }
   if (resetCode.failedAttempts >= APP_LOCK_MAX_ATTEMPTS) {
     return NextResponse.json(
-      { error: "تعداد تلاش‌ها بیش از حد شد. کد جدیدی درخواست کنید." },
+      { error: "تعداد تلاش‌ها بیش از حد شد، کد جدیدی درخواست کنید" },
       { status: 429 },
     );
   }
@@ -70,8 +70,8 @@ export async function POST(request: Request) {
       {
         error:
           updatedCode.failedAttempts >= APP_LOCK_MAX_ATTEMPTS
-            ? "تعداد تلاش‌ها بیش از حد شد. کد جدیدی درخواست کنید."
-            : "کد بازیابی درست نیست.",
+            ? "تعداد تلاش‌ها بیش از حد شد، کد جدیدی درخواست کنید"
+            : "کد بازیابی درست نیست",
         remainingAttempts: Math.max(
           0,
           APP_LOCK_MAX_ATTEMPTS - updatedCode.failedAttempts,

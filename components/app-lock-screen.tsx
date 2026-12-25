@@ -36,7 +36,7 @@ export function AppLockScreen({
 
   async function unlock(points: number[]) {
     if (points.length < MIN_PATTERN_LENGTH) {
-      setError("الگو باید حداقل چهار نقطه داشته باشد.");
+      setError("الگو باید حداقل چهار نقطه داشته باشد");
       setPattern([]);
       return;
     }
@@ -51,13 +51,13 @@ export function AppLockScreen({
       });
       const result = (await response.json()) as { error?: string };
       if (!response.ok) {
-        setError(result.error ?? "بازکردن قفل ممکن نشد.");
+        setError(result.error ?? "بازکردن قفل ممکن نشد");
         setPattern([]);
         return;
       }
       finishUnlock();
     } catch {
-      setError("ارتباط با سرور برقرار نشد.");
+      setError("ارتباط با سرور برقرار نشد");
       setPattern([]);
     } finally {
       setBusy(false);
@@ -78,13 +78,13 @@ export function AppLockScreen({
         email?: string;
       };
       if (!response.ok) {
-        setError(result.error ?? "ارسال کد ممکن نشد.");
+        setError(result.error ?? "ارسال کد ممکن نشد");
         return;
       }
-      setMessage(`کد بازیابی به ${result.email ?? maskedEmail ?? "ایمیل شما"} ارسال شد.`);
+      setMessage(`کد بازیابی به ${result.email ?? maskedEmail ?? "ایمیل شما"} ارسال شد`);
       setView("code");
     } catch {
-      setError("ارتباط با سرور برقرار نشد.");
+      setError("ارتباط با سرور برقرار نشد");
     } finally {
       setBusy(false);
     }
@@ -93,7 +93,7 @@ export function AppLockScreen({
   function continueWithCode() {
     const normalizedCode = normalizeVerificationCode(code);
     if (!normalizedCode) {
-      setError("کد شش‌رقمی را کامل وارد کنید.");
+      setError("کد شش‌رقمی را کامل وارد کنید");
       return;
     }
     setCode(normalizedCode);
@@ -105,7 +105,7 @@ export function AppLockScreen({
 
   async function resetPattern(points: number[]) {
     if (points.length < MIN_PATTERN_LENGTH) {
-      setError("الگوی جدید باید حداقل چهار نقطه داشته باشد.");
+      setError("الگوی جدید باید حداقل چهار نقطه داشته باشد");
       setPattern([]);
       return;
     }
@@ -116,7 +116,7 @@ export function AppLockScreen({
       return;
     }
     if (points.join("-") !== firstPattern.join("-")) {
-      setError("تکرار الگوی جدید یکسان نبود؛ دوباره رسم کنید.");
+      setError("تکرار الگوی جدید یکسان نبود؛ دوباره رسم کنید");
       setPattern([]);
       return;
     }
@@ -131,7 +131,7 @@ export function AppLockScreen({
       });
       const result = (await response.json()) as { error?: string };
       if (!response.ok) {
-        setError(result.error ?? "بازیابی الگو ممکن نشد.");
+        setError(result.error ?? "بازیابی الگو ممکن نشد");
         setPattern([]);
         if (response.status === 401 || response.status === 410) {
           setView("code");
@@ -141,7 +141,7 @@ export function AppLockScreen({
       }
       finishUnlock();
     } catch {
-      setError("ارتباط با سرور برقرار نشد.");
+      setError("ارتباط با سرور برقرار نشد");
       setPattern([]);
     } finally {
       setBusy(false);
@@ -189,12 +189,12 @@ export function AppLockScreen({
             </h1>
             <p className="mt-2 text-sm leading-7 text-[#7080a3]">
               {view === "unlock"
-                ? "برای دسترسی به یادداشت‌ها، الگوی خود را رسم کنید."
+                ? "برای دسترسی به یادداشت‌ها، الگوی خود را رسم کنید"
                 : view === "code"
-                  ? `کد شش‌رقمی ارسال‌شده به ${maskedEmail ?? "ایمیل حساب"} را وارد کنید.`
+                  ? `کد شش‌رقمی ارسال‌شده به ${maskedEmail ?? "ایمیل حساب"} را وارد کنید`
                   : firstPattern
-                    ? "همان الگوی جدید را دوباره رسم کنید."
-                    : "حداقل چهار نقطه را برای الگوی جایگزین به هم وصل کنید."}
+                    ? "همان الگوی جدید را دوباره رسم کنید"
+                    : "حداقل چهار نقطه را برای الگوی جایگزین به هم وصل کنید"}
             </p>
           </div>
 
@@ -258,7 +258,7 @@ export function AppLockScreen({
               <p className="text-sm leading-7 text-emerald-700">{message}</p>
             ) : (
               <p className="text-xs text-[#8a95ad]">
-                اطلاعات الگو به‌صورت رمزنگاری‌شده نگهداری می‌شود.
+                اطلاعات الگو به‌صورت رمزنگاری‌شده نگهداری می‌شود
               </p>
             )}
           </div>

@@ -31,13 +31,13 @@ export function WorkspacePortabilityCard() {
       };
 
       if (!response.ok) {
-        throw new Error(payload.error || "بازیابی انجام نشد.");
+        throw new Error(payload.error || "بازیابی انجام نشد");
       }
 
       setSuccess(
         `${payload.imported?.notebooks ?? 0} زیرمجموعه و ${
           payload.imported?.pages ?? 0
-        } صفحه با موفقیت بازیابی شد.`,
+        } صفحه با موفقیت بازیابی شد`,
       );
       formRef.current?.reset();
       router.refresh();
@@ -45,7 +45,7 @@ export function WorkspacePortabilityCard() {
       setError(
         submissionError instanceof Error
           ? submissionError.message
-          : "بازیابی انجام نشد.",
+          : "بازیابی انجام نشد",
       );
     } finally {
       setPending(false);

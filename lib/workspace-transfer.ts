@@ -80,7 +80,7 @@ export function getWorkspaceArchiveFileName(username: string, exportedAt: string
 
 export async function parseWorkspaceArchive(bytes: ArrayBuffer | Uint8Array) {
   if (bytes.byteLength > MAX_WORKSPACE_ARCHIVE_BYTES) {
-    throw new Error("حجم فایل آرشیو بیشتر از حد مجاز است.");
+    throw new Error("حجم فایل آرشیو بیشتر از حد مجاز است");
   }
 
   let zip: JSZip;
@@ -88,14 +88,14 @@ export async function parseWorkspaceArchive(bytes: ArrayBuffer | Uint8Array) {
   try {
     zip = await JSZip.loadAsync(bytes);
   } catch {
-    throw new Error("این فایل یک آرشیو معتبر برای دفترچه نیست.");
+    throw new Error("این فایل یک آرشیو معتبر برای دفترچه نیست");
   }
 
   const manifestFile = zip.file("manifest.json");
   const workspaceFile = zip.file("workspace.json");
 
   if (!manifestFile || !workspaceFile) {
-    throw new Error("فایل manifest.json یا workspace.json در آرشیو وجود ندارد.");
+    throw new Error("فایل manifest.json یا workspace.json در آرشیو وجود ندارد");
   }
 
   const manifest = manifestSchema.safeParse(
@@ -106,7 +106,7 @@ export async function parseWorkspaceArchive(bytes: ArrayBuffer | Uint8Array) {
   );
 
   if (!manifest.success || !workspace.success) {
-    throw new Error("ساختار آرشیو نامعتبر است.");
+    throw new Error("ساختار آرشیو نامعتبر است");
   }
 
   const itemCount =
@@ -120,15 +120,15 @@ export async function parseWorkspaceArchive(bytes: ArrayBuffer | Uint8Array) {
   );
 
   if (itemCount > MAX_WORKSPACE_ITEMS || extractedBytes > MAX_WORKSPACE_EXTRACTED_BYTES) {
-    throw new Error("اندازه محتوای استخراج‌شده آرشیو بیشتر از حد مجاز است.");
+    throw new Error("اندازه محتوای استخراج‌شده آرشیو بیشتر از حد مجاز است");
   }
 
   if (manifest.data.app !== WORKSPACE_ARCHIVE_APP) {
-    throw new Error("این آرشیو توسط همین برنامه ساخته نشده است.");
+    throw new Error("این آرشیو توسط همین برنامه ساخته نشده است");
   }
 
   if (manifest.data.formatVersion !== WORKSPACE_ARCHIVE_FORMAT_VERSION) {
-    throw new Error("نسخه‌ی این آرشیو پشتیبانی نمی‌شود.");
+    throw new Error("نسخه‌ی این آرشیو پشتیبانی نمی‌شود");
   }
 
   const groupIds = new Set(workspace.data.groups.map((group) => group.id));
@@ -138,36 +138,36 @@ export async function parseWorkspaceArchive(bytes: ArrayBuffer | Uint8Array) {
 
   for (const notebook of workspace.data.notebooks) {
     if (!groupIds.has(notebook.groupId)) {
-      throw new Error("در آرشیو دفتری وجود دارد که دسته‌ی آن پیدا نشد.");
+      throw new Error("در آرشیو دفتری وجود دارد که دسته‌ی آن پیدا نشد");
     }
   }
 
   for (const page of workspace.data.pages) {
     if (!notebookIds.has(page.notebookId)) {
-      throw new Error("در آرشیو صفحه‌ای وجود دارد که دفتر آن پیدا نشد.");
+      throw new Error("در آرشیو صفحه‌ای وجود دارد که دفتر آن پیدا نشد");
     }
   }
 
   for (const attachment of workspace.data.attachments) {
     if (!pageIds.has(attachment.pageId)) {
-      throw new Error("در آرشیو فایلی وجود دارد که صفحه‌ی مربوط به آن پیدا نشد.");
+      throw new Error("در آرشیو فایلی وجود دارد که صفحه‌ی مربوط به آن پیدا نشد");
     }
 
     const file = zip.file(`attachments/${attachment.id}`);
 
     if (!file) {
-      throw new Error(`فایل پیوست «${attachment.fileName}» در آرشیو وجود ندارد.`);
+      throw new Error(`فایل پیوست «${attachment.fileName}» در آرشیو وجود ندارد`);
     }
 
     const bytes = await file.async("uint8array");
 
     if (bytes.byteLength !== attachment.sizeBytes) {
-      throw new Error(`حجم فایل «${attachment.fileName}» با مقدار ثبت‌شده هم‌خوانی ندارد.`);
+      throw new Error(`حجم فایل «${attachment.fileName}» با مقدار ثبت‌شده هم‌خوانی ندارد`);
     }
 
     const detectedMimeType = detectUploadMimeType(bytes.slice(0, 16));
     if (!detectedMimeType || detectedMimeType !== attachment.mimeType) {
-      throw new Error(`نوع واقعی فایل «${attachment.fileName}» معتبر نیست.`);
+      throw new Error(`نوع واقعی فایل «${attachment.fileName}» معتبر نیست`);
     }
 
     attachmentFiles.set(attachment.id, bytes);

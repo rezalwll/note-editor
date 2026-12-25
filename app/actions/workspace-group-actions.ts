@@ -33,7 +33,7 @@ export async function createNotebookGroupInlineAction(
   const parsed = notebookGroupSchema.safeParse({ name });
 
   if (!parsed.success) {
-    return { error: "نام مجموعه الزامی است." };
+    return { error: "نام مجموعه الزامی است" };
   }
 
   const groupSortOrder = await getNextNotebookGroupSortOrder(user.id);
@@ -100,13 +100,13 @@ export async function renameNotebookGroupInlineAction(id: string, name: string) 
   const groupName = z.string().trim().max(80).safeParse(name);
 
   if (!groupId.success || !groupName.success) {
-    return { error: "نام مجموعه معتبر نیست." };
+    return { error: "نام مجموعه معتبر نیست" };
   }
 
   const group = await getOwnedGroup(user.id, groupId.data);
 
   if (!group || group.systemKey === TRASH_GROUP_SYSTEM_KEY) {
-    return { error: "مجموعه پیدا نشد." };
+    return { error: "مجموعه پیدا نشد" };
   }
 
   await prisma.notebookGroup.update({
@@ -126,13 +126,13 @@ export async function updateNotebookGroupThemeInlineAction(
   const groupId = z.string().cuid().safeParse(id);
 
   if (!groupId.success || !isThemeKey(themeKey)) {
-    return { error: "رنگ مجموعه معتبر نیست." };
+    return { error: "رنگ مجموعه معتبر نیست" };
   }
 
   const group = await getOwnedGroup(user.id, groupId.data);
 
   if (!group || group.systemKey === TRASH_GROUP_SYSTEM_KEY) {
-    return { error: "مجموعه پیدا نشد." };
+    return { error: "مجموعه پیدا نشد" };
   }
 
   await prisma.notebookGroup.update({
@@ -150,13 +150,13 @@ export async function deleteNotebookGroupInlineAction(id: string) {
   const groupId = z.string().cuid().safeParse(id);
 
   if (!groupId.success) {
-    return { error: "مجموعه معتبر نیست." };
+    return { error: "مجموعه معتبر نیست" };
   }
 
   const group = await getOwnedGroup(user.id, groupId.data);
 
   if (!group || group.systemKey === TRASH_GROUP_SYSTEM_KEY) {
-    return { error: "مجموعه پیدا نشد." };
+    return { error: "مجموعه پیدا نشد" };
   }
 
   const trashGroup = await ensureTrashGroup(user.id);
@@ -226,7 +226,7 @@ export async function restoreNotebookGroupInlineAction(input: {
   const user = await requireUser();
   const parsed = restoreNotebookGroupSchema.safeParse(input);
   if (!parsed.success) {
-    return { error: "اطلاعات مجموعه برای بازیابی معتبر نیست." };
+    return { error: "اطلاعات مجموعه برای بازیابی معتبر نیست" };
   }
 
   const existingGroup = await prisma.notebookGroup.findUnique({
@@ -234,7 +234,7 @@ export async function restoreNotebookGroupInlineAction(input: {
     select: { userId: true },
   });
   if (existingGroup && existingGroup.userId !== user.id) {
-    return { error: "مجموعه پیدا نشد." };
+    return { error: "مجموعه پیدا نشد" };
   }
 
   const notebooks = await prisma.notebook.findMany({
@@ -245,7 +245,7 @@ export async function restoreNotebookGroupInlineAction(input: {
     notebooks.length !== parsed.data.notebookIds.length ||
     notebooks.some((notebook) => notebook.systemKey)
   ) {
-    return { error: "زیرمجموعه‌های مجموعه برای بازیابی معتبر نیستند." };
+    return { error: "زیرمجموعه‌های مجموعه برای بازیابی معتبر نیستند" };
   }
 
   if (!existingGroup) {
@@ -274,7 +274,7 @@ export async function reorderNotebookGroupsInlineAction(groupIds: string[]) {
   const parsedGroupIds = z.array(z.string().cuid()).min(1).safeParse(groupIds);
 
   if (!parsedGroupIds.success) {
-    return { error: "ترتیب مجموعه‌ها معتبر نیست." };
+    return { error: "ترتیب مجموعه‌ها معتبر نیست" };
   }
 
   const groups = await prisma.notebookGroup.findMany({
@@ -287,7 +287,7 @@ export async function reorderNotebookGroupsInlineAction(groupIds: string[]) {
   });
 
   if (groups.length !== parsedGroupIds.data.length) {
-    return { error: "مجموعه پیدا نشد." };
+    return { error: "مجموعه پیدا نشد" };
   }
 
   await prisma.$transaction(

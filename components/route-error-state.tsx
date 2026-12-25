@@ -35,8 +35,8 @@ export function RouteErrorState({ error, reset, scope }: RouteErrorStateProps) {
             : "این صفحه فعلاً قابل نمایش نیست"}
         </h1>
         <p className="mt-3 text-sm leading-7 text-[#7080a3]">
-          ارتباط با برنامه قطع شد یا خطایی پیش آمد. اطلاعات شما حذف نشده است؛
-          دوباره تلاش کنید و اگر مشکل ادامه داشت به صفحهٔ اصلی برگردید.
+          ارتباط با برنامه قطع شد یا خطایی پیش آمد، اطلاعات شما حذف نشده است؛
+          دوباره تلاش کنید و اگر مشکل ادامه داشت به صفحه اصلی برگردید
         </p>
         {error.digest ? (
           <p className="mt-2 text-xs text-[#98a2b3]">
@@ -55,7 +55,7 @@ export function RouteErrorState({ error, reset, scope }: RouteErrorStateProps) {
             href="/workspace"
             className="rounded-xl border border-[#d8ddff] bg-white px-5 py-2.5 text-sm font-medium text-[#3d4b73] transition hover:bg-[#f7fbff]"
           >
-            صفحهٔ اصلی
+            صفحه اصلی
           </Link>
         </div>
       </section>

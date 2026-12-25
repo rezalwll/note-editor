@@ -119,7 +119,7 @@ export default async function AdminUsersPage({
           </tbody>
         </table>
         {!users.length ? (
-          <p className="py-12 text-center text-sm text-slate-500">کاربری با این مشخصات پیدا نشد.</p>
+          <p className="py-12 text-center text-sm text-slate-500">کاربری با این مشخصات پیدا نشد</p>
         ) : null}
       </div>
 

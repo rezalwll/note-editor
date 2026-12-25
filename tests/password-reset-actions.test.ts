@@ -91,7 +91,7 @@ describe("password reset actions", () => {
       get: vi.fn(() => null),
     });
     mocks.getAuthHelpText.mockReturnValue(
-      "اگر ایمیل را ندیدید، پوشه Spam را هم چک کنید. در صورت مشکل با support@notava.app تماس بگیرید.",
+      "اگر ایمیل را ندیدید، پوشه Spam را هم چک کنید، در صورت مشکل با support@notava.app تماس بگیرید",
     );
     mocks.createPasswordResetTokenRecord.mockReturnValue({
       rawToken: "raw-token",
@@ -123,7 +123,7 @@ describe("password reset actions", () => {
 
     await expect(requestPasswordResetAction({}, formData)).resolves.toEqual({
       success:
-        "اگر حسابی با این ایمیل وجود داشته باشد، لینک بازیابی ارسال شد. اگر ایمیل را ندیدید، پوشه Spam را هم چک کنید. در صورت مشکل با support@notava.app تماس بگیرید.",
+        "اگر حسابی با این ایمیل وجود داشته باشد، لینک بازیابی ارسال شد، اگر ایمیل را ندیدید، پوشه Spam را هم چک کنید، در صورت مشکل با support@notava.app تماس بگیرید",
     });
 
     expect(mocks.passwordResetTokenCreate).toHaveBeenCalled();
@@ -143,7 +143,7 @@ describe("password reset actions", () => {
 
     await expect(requestPasswordResetAction({}, formData)).resolves.toEqual({
       success:
-        "اگر حسابی با این ایمیل وجود داشته باشد، لینک بازیابی ارسال شد. اگر ایمیل را ندیدید، پوشه Spam را هم چک کنید. در صورت مشکل با support@notava.app تماس بگیرید.",
+        "اگر حسابی با این ایمیل وجود داشته باشد، لینک بازیابی ارسال شد، اگر ایمیل را ندیدید، پوشه Spam را هم چک کنید، در صورت مشکل با support@notava.app تماس بگیرید",
     });
 
     expect(mocks.sendPasswordResetEmail).not.toHaveBeenCalled();
@@ -159,7 +159,7 @@ describe("password reset actions", () => {
     formData.set("confirmPassword", "new-password");
 
     await expect(resetPasswordAction({}, formData)).resolves.toEqual({
-      error: "لینک بازیابی نامعتبر یا منقضی شده است. دوباره درخواست بدهید.",
+      error: "لینک بازیابی نامعتبر یا منقضی شده است، دوباره درخواست بدهید",
     });
   });
 

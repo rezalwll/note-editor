@@ -38,7 +38,7 @@ export async function createSupportTicketAction(
   });
   if (!parsed.success) {
     return {
-      error: "موضوع، دسته‌بندی و توضیح حداقل ده‌حرفی را کامل وارد کنید.",
+      error: "موضوع، دسته‌بندی و توضیح حداقل ده‌حرفی را کامل وارد کنید",
     };
   }
 
@@ -70,7 +70,7 @@ export async function addSupportReplyAction(
   const user = await requireUser();
   const parsed = replySchema.safeParse(formData.get("message"));
   if (!parsed.success) {
-    return { error: "پاسخ باید حداقل دو حرف داشته باشد." };
+    return { error: "پاسخ باید حداقل دو حرف داشته باشد" };
   }
 
   const ticket = await prisma.supportTicket.findFirst({
@@ -78,7 +78,7 @@ export async function addSupportReplyAction(
     select: { id: true },
   });
   if (!ticket) {
-    return { error: "این درخواست پیدا نشد." };
+    return { error: "این درخواست پیدا نشد" };
   }
 
   await prisma.$transaction([
@@ -102,7 +102,7 @@ export async function addSupportReplyAction(
   revalidatePath(`/support/${ticketId}`);
   revalidatePath("/support");
   revalidatePath("/admin/support");
-  return { success: "پاسخ شما ارسال شد." };
+  return { success: "پاسخ شما ارسال شد" };
 }
 
 export async function resolveOwnSupportTicketAction(ticketId: string) {
@@ -123,7 +123,7 @@ export async function addAdminSupportReplyAction(
   const admin = await requireAdmin();
   const parsed = replySchema.safeParse(formData.get("message"));
   if (!parsed.success) {
-    return { error: "متن پاسخ باید حداقل دو حرف داشته باشد." };
+    return { error: "متن پاسخ باید حداقل دو حرف داشته باشد" };
   }
 
   const ticket = await prisma.supportTicket.findUnique({
@@ -135,7 +135,7 @@ export async function addAdminSupportReplyAction(
     },
   });
   if (!ticket) {
-    return { error: "درخواست پیدا نشد." };
+    return { error: "درخواست پیدا نشد" };
   }
 
   await prisma.$transaction([
@@ -174,7 +174,7 @@ export async function addAdminSupportReplyAction(
   revalidatePath(`/admin/support/${ticketId}`);
   revalidatePath("/admin/support");
   revalidatePath(`/support/${ticketId}`);
-  return { success: "پاسخ مدیر ثبت شد." };
+  return { success: "پاسخ مدیر ثبت شد" };
 }
 
 export async function updateSupportTicketAction(formData: FormData) {

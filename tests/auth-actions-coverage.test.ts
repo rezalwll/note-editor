@@ -357,7 +357,7 @@ describe("signup and verification actions", () => {
 
   it("reports signup mail and database failures", async () => {
     mocks.sendSignupVerificationCodeEmail.mockResolvedValueOnce({ ok: false, message: "mail failed" });
-    await expect(signupAction({}, signupForm())).resolves.toEqual({ error: "mail failed. help" });
+    await expect(signupAction({}, signupForm())).resolves.toEqual({ error: "mail failed، help" });
 
     mocks.pendingDeleteMany.mockRejectedValueOnce({ code: "P2002" });
     await expect(signupAction({}, signupForm())).resolves.toMatchObject({ error: expect.any(String) });
@@ -452,12 +452,12 @@ describe("signup and verification actions", () => {
     mocks.sendSignupVerificationCodeEmail.mockResolvedValueOnce({ ok: false, message: "mail failed" });
     await expect(
       resendSignupVerificationCodeAction({}, form({ email: "test@example.com" })),
-    ).resolves.toEqual({ error: "mail failed. help", email: "test@example.com" });
+    ).resolves.toEqual({ error: "mail failed، help", email: "test@example.com" });
 
     mocks.sendSignupVerificationCodeEmail.mockResolvedValueOnce({ ok: true });
     await expect(
       resendSignupVerificationCodeAction({}, form({ email: "test@example.com" })),
-    ).resolves.toEqual({ success: "کد تایید ارسال شد. help", email: "test@example.com" });
+    ).resolves.toEqual({ success: "کد تایید ارسال شد، help", email: "test@example.com" });
 
     const consoleError = vi.spyOn(console, "error").mockImplementation(() => undefined);
     mocks.pendingUpdate.mockRejectedValueOnce(new Error("db"));
@@ -518,7 +518,7 @@ describe("password reset actions", () => {
     mocks.headerGet.mockImplementation((name: string) => name === "x-forwarded-for" ? "203.0.113.1" : null);
     mocks.getRateLimitState.mockReturnValueOnce({ blocked: true, retryAfterMs: 1000 });
     await expect(requestPasswordResetAction({}, form({ email: "test@example.com" })))
-      .resolves.toEqual({ success: "اگر حسابی با این ایمیل وجود داشته باشد، لینک بازیابی ارسال شد. help" });
+      .resolves.toEqual({ success: "اگر حسابی با این ایمیل وجود داشته باشد، لینک بازیابی ارسال شد، help" });
   });
 
   it("uses real-IP and email rate keys for unknown accounts", async () => {

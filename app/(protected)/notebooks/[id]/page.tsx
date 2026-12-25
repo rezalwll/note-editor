@@ -71,8 +71,8 @@ export default async function NotebookPage({ params }: NotebookPageProps) {
                 {notebook.name || "زیر مجموعه بدون عنوان"}
               </h1>
               <p className="mt-3 text-sm text-[#5f6470]">
-                این زیر مجموعه هنوز صفحه‌ای ندارد. از ستون سمت راست روی «صفحه جدید» بزنید
-                تا نوشتن را شروع کنید.
+                این زیر مجموعه هنوز صفحه‌ای ندارد، از ستون سمت راست روی «صفحه جدید» بزنید
+                تا نوشتن را شروع کنید
               </p>
             </div>
           </div>

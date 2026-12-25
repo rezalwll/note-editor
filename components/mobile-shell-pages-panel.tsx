@@ -194,9 +194,9 @@ export function MobilePagesPanel({
                 <NotebookPen className="h-5 w-5" />
               </span>
               <p className="text-sm font-medium text-[#4b566b]">
-                هنوز زیر مجموعه‌ای برای این مجموعه انتخاب نشده است.
+                هنوز زیر مجموعه‌ای برای این مجموعه انتخاب نشده است
               </p>
-              <p className="mt-1 text-xs text-[#9097a7]">ابتدا یک زیرمجموعه بساز یا انتخاب کن.</p>
+              <p className="mt-1 text-xs text-[#9097a7]">ابتدا یک زیرمجموعه بساز یا انتخاب کن</p>
             </div>
           ) : activeNotebook && activeNotebook.pages.length > 0 ? (
             <div className="grid gap-2">
@@ -250,8 +250,8 @@ export function MobilePagesPanel({
               <span className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#f0f1f5] text-[#7e8799]">
                 <FileText className="h-5 w-5" />
               </span>
-              <p className="text-sm font-medium text-[#4b566b]">این زیر مجموعه هنوز صفحه‌ای ندارد.</p>
-              <p className="mt-1 text-xs text-[#9097a7]">برای شروع، «صفحه جدید» را بزن.</p>
+              <p className="text-sm font-medium text-[#4b566b]">این زیر مجموعه هنوز صفحه‌ای ندارد</p>
+              <p className="mt-1 text-xs text-[#9097a7]">برای شروع، «صفحه جدید» را بزن</p>
             </div>
           )}
         </div>

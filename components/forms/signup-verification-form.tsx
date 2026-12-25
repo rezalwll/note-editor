@@ -33,7 +33,7 @@ export function SignupVerificationForm({
   return (
     <div className="space-y-6">
       <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm leading-7 text-emerald-800">
-        کد تایید به <span dir="ltr">{email}</span> ارسال شد. آن را ظرف ۳۰ دقیقه وارد کنید و پوشه Spam را هم بررسی کنید.
+        کد تایید به <span dir="ltr">{email}</span> ارسال شد، آن را ظرف ۳۰ دقیقه وارد کنید و پوشه Spam را هم بررسی کنید
       </div>
 
       <form action={verifyAction} className="space-y-5">
@@ -94,7 +94,7 @@ export function SignupVerificationForm({
       </form>
 
       <p className="text-center text-sm leading-7 text-stone-600">
-        اگر ایمیل را پیدا نکردید، Inbox و Spam را بررسی کنید.
+        اگر ایمیل را پیدا نکردید، Inbox و Spam را بررسی کنید
         {supportEmail ? (
           <>
             {" "}
@@ -102,7 +102,7 @@ export function SignupVerificationForm({
             <a href={`mailto:${supportEmail}`} className="font-medium text-amber-700 hover:text-amber-800">
               پشتیبانی
             </a>{" "}
-            تماس بگیرید.
+            تماس بگیرید
           </>
         ) : null}
       </p>

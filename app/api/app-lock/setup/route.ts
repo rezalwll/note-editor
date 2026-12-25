@@ -15,19 +15,19 @@ export async function POST(request: Request) {
 
   if (!pattern) {
     return NextResponse.json(
-      { error: "الگو باید حداقل چهار نقطه متفاوت داشته باشد." },
+      { error: "الگو باید حداقل چهار نقطه متفاوت داشته باشد" },
       { status: 400 },
     );
   }
   if (!user.email) {
     return NextResponse.json(
-      { error: "برای فعال‌کردن قفل، ابتدا یک ایمیل در تنظیمات حساب ثبت کنید." },
+      { error: "برای فعال‌کردن قفل، ابتدا یک ایمیل در تنظیمات حساب ثبت کنید" },
       { status: 400 },
     );
   }
   if (user.appLockPatternHash) {
     return NextResponse.json(
-      { error: "قفل برنامه قبلاً تنظیم شده است." },
+      { error: "قفل برنامه قبلاً تنظیم شده است" },
       { status: 409 },
     );
   }
@@ -44,7 +44,7 @@ export async function POST(request: Request) {
   });
   if (result.count !== 1) {
     return NextResponse.json(
-      { error: "قفل برنامه قبلاً تنظیم شده است." },
+      { error: "قفل برنامه قبلاً تنظیم شده است" },
       { status: 409 },
     );
   }

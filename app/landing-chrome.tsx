@@ -45,7 +45,7 @@ export function LandingFooter({ showTopLink = true }: { showTopLink?: boolean } 
           <a href="#top" aria-label="نوتاوا، ابتدای صفحه">
             <Image src="/brand/notava-logo.png" alt="نوتاوا" width={142} height={46} />
           </a>
-          <p>نوتاوا دفتر یادداشت فارسی توئه. ایده‌هات رو بنویس، مرتب کن و هرجا خواستی ادامه بده.</p>
+          <p>نوتاوا دفتر یادداشت فارسی توئه<br />ایده‌هات رو بنویس، مرتب کن و هرجا خواستی ادامه بده</p>
         </div>
         <nav aria-labelledby="footer-explore">
           <h2 id="footer-explore">آشنایی با نوتاوا</h2>
@@ -53,7 +53,7 @@ export function LandingFooter({ showTopLink = true }: { showTopLink?: boolean } 
           <Link href="/#experience">تجربه‌ی نوشتن</Link>
           <Link href="/#security">امنیت یادداشت‌ها</Link>
           <Link href="/#questions">پرسش‌های متداول</Link>
-          <Link href="/about">دربارهٔ نوتاوا</Link>
+          <Link href="/about">درباره نوتاوا</Link>
           <Link href="/guide/first-note">راهنمای اولین یادداشت</Link>
         </nav>
         <nav aria-labelledby="footer-account">
@@ -75,7 +75,7 @@ export function LandingFooter({ showTopLink = true }: { showTopLink?: boolean } 
               </strong>
             </a>
           </div>
-          <small>© تمامی حقوق این وب‌سایت برای نوتاوا محفوظ است.</small>
+          <small>© تمامی حقوق این وب‌سایت برای نوتاوا محفوظ است</small>
           {showTopLink && (
             <a href="#top">بازگشت به بالا <ArrowUp size={16} aria-hidden="true" /></a>
           )}

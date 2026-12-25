@@ -166,7 +166,7 @@ describe("GlobalSearchOverlay", () => {
       vi.advanceTimersByTime(275);
       await Promise.resolve();
     });
-    expect(screen.getByText("نتیجه‌ای برای این جست‌وجو پیدا نشد.")).toBeInTheDocument();
+    expect(screen.getByText("نتیجه‌ای برای این جست‌وجو پیدا نشد")).toBeInTheDocument();
 
     fireEvent.change(input, { target: { value: "file" } });
     await act(async () => {

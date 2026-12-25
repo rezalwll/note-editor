@@ -373,7 +373,7 @@ export function SectionNotebookTabs({
           className="flex h-6 w-9 items-center justify-center rounded-t-md border border-stone-300 bg-white text-stone-700 transition hover:bg-stone-100 disabled:cursor-wait disabled:opacity-60"
           title={
             isTrashGroup(activeGroupKey)
-              ? "در مجموعه حذف‌شده‌ها نمی‌توان زیر مجموعه جدید ساخت."
+              ? "در مجموعه حذف‌شده‌ها نمی‌توان زیر مجموعه جدید ساخت"
               : "زیر مجموعه جدید"
           }
         >

@@ -33,11 +33,11 @@ function getPayloadText(
 ) {
   const payload = side === "local" ? conflict.localPayload : conflict.remotePayload;
   if (!payload) {
-    return "اطلاعات این نسخه در دسترس نیست.";
+    return "اطلاعات این نسخه در دسترس نیست";
   }
 
   if (side === "remote" && isRemoteTombstone(conflict)) {
-    return "این مورد در سرور برای همیشه حذف شده است و نسخه‌ای برای جایگزینی وجود ندارد.";
+    return "این مورد در سرور برای همیشه حذف شده است و نسخه‌ای برای جایگزینی وجود ندارد";
   }
 
   if (conflict.entityType === "page") {
@@ -80,7 +80,7 @@ export function SyncConflictDialog({
       .catch((cause) => {
         if (!cancelled) {
           console.error("Failed to load sync conflicts.", cause);
-          setError("خواندن اختلاف‌های همگام‌سازی انجام نشد.");
+          setError("خواندن اختلاف‌های همگام‌سازی انجام نشد");
         }
       });
     return () => {
@@ -124,7 +124,7 @@ export function SyncConflictDialog({
     } catch (cause) {
       console.error("Failed to resolve sync conflict.", cause);
       setError(
-        "حل اختلاف انجام نشد. اگر این مورد از نسخه‌های قدیمی باقی مانده، از گزینه «پاک‌کردن موارد قدیمی» استفاده کنید.",
+        "حل اختلاف انجام نشد، اگر این مورد از نسخه‌های قدیمی باقی مانده، از گزینه «پاک‌کردن موارد قدیمی» استفاده کنید",
       );
     } finally {
       setResolvingId(null);
@@ -162,7 +162,7 @@ export function SyncConflictDialog({
       }
     } catch (cause) {
       console.error("Failed to discard stale sync conflicts.", cause);
-      setError("پاک‌سازی اختلاف‌های قدیمی انجام نشد. دوباره تلاش کنید.");
+      setError("پاک‌سازی اختلاف‌های قدیمی انجام نشد، دوباره تلاش کنید");
     } finally {
       setResolvingId(null);
     }
@@ -188,7 +188,7 @@ export function SyncConflictDialog({
               حل تعارض همگام‌سازی
             </h2>
             <p className="mt-1 text-xs leading-6 text-[#667085]">
-              برای هر مورد مشخص کنید نسخه این دستگاه حفظ شود یا نسخه سرور.
+              برای هر مورد مشخص کنید نسخه این دستگاه حفظ شود یا نسخه سرور
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -223,7 +223,7 @@ export function SyncConflictDialog({
                 این رکوردهای قدیمی از فهرست اختلاف‌ها پاک شوند؟
               </p>
               <p className="mt-1 text-xs leading-6 text-[#7a443f]">
-                خود صفحه‌ها و زیرمجموعه‌ها حذف نمی‌شوند؛ فقط وضعیت اختلاف و عملیات گیرکرده این دستگاه پاک می‌شود و نسخه فعلی سرور دوباره دریافت خواهد شد.
+                خود صفحه‌ها و زیرمجموعه‌ها حذف نمی‌شوند؛ فقط وضعیت اختلاف و عملیات گیرکرده این دستگاه پاک می‌شود و نسخه فعلی سرور دوباره دریافت خواهد شد
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <button
@@ -255,7 +255,7 @@ export function SyncConflictDialog({
           {conflicts.length === 0 ? (
             <div className="flex min-h-40 flex-col items-center justify-center gap-2 text-center">
               <Check className="h-8 w-8 text-[#198754]" />
-              <p className="text-sm font-medium text-[#344054]">تعارض حل‌نشده‌ای وجود ندارد.</p>
+              <p className="text-sm font-medium text-[#344054]">تعارض حل‌نشده‌ای وجود ندارد</p>
             </div>
           ) : (
             <div className="space-y-4">

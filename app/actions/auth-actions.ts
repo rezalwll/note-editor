@@ -101,15 +101,15 @@ function isDuplicateUsernameError(error: unknown) {
 }
 
 function getDuplicateSignupMessage() {
-  return "این نام کاربری یا ایمیل قبلا استفاده شده است.";
+  return "این نام کاربری یا ایمیل قبلا استفاده شده است";
 }
 
 function getPasswordResetResponseMessage() {
-  return `اگر حسابی با این ایمیل وجود داشته باشد، لینک بازیابی ارسال شد. ${getAuthHelpText()}`;
+  return `اگر حسابی با این ایمیل وجود داشته باشد، لینک بازیابی ارسال شد، ${getAuthHelpText()}`;
 }
 
 function getSignupHelpText() {
-  return `کد تایید ارسال شد. ${getAuthHelpText()}`;
+  return `کد تایید ارسال شد، ${getAuthHelpText()}`;
 }
 
 async function getActivePendingSignupByEmail(email: string) {
@@ -163,7 +163,7 @@ export async function loginAction(
     });
 
   if (!parsed.success) {
-    return { error: "نام کاربری یا ایمیل و رمز عبور الزامی است." };
+    return { error: "نام کاربری یا ایمیل و رمز عبور الزامی است" };
   }
 
   const normalizedEmail = normalizedEmailSchema.safeParse(parsed.data.username);
@@ -182,7 +182,7 @@ export async function loginAction(
   if (rateLimit.blocked) {
     const retryMinutes = Math.ceil(rateLimit.retryAfterMs / 60000);
     return {
-      error: `تعداد تلاش‌ها بیش از حد مجاز بوده است. ${retryMinutes} دقیقه‌ی دیگر دوباره تلاش کنید.`,
+      error: `تعداد تلاش‌ها بیش از حد مجاز بوده است، ${retryMinutes} دقیقه‌ی دیگر دوباره تلاش کنید`,
     };
   }
 
@@ -196,20 +196,20 @@ export async function loginAction(
     return {
       error:
         getFriendlyDatabaseError(error) ??
-        "ورود انجام نشد چون پایگاه داده هنوز آماده نیست.",
+        "ورود انجام نشد چون پایگاه داده هنوز آماده نیست",
     };
   }
 
   if (!user) {
     recordFailedAttempt(key);
-    return { error: "نام کاربری/ایمیل یا رمز عبور نادرست است." };
+    return { error: "نام کاربری/ایمیل یا رمز عبور نادرست است" };
   }
 
   const isValid = await argon2.verify(user.passwordHash, parsed.data.password);
 
   if (!isValid) {
     recordFailedAttempt(key);
-    return { error: "نام کاربری/ایمیل یا رمز عبور نادرست است." };
+    return { error: "نام کاربری/ایمیل یا رمز عبور نادرست است" };
   }
 
   clearAttempts(key);
@@ -219,7 +219,7 @@ export async function loginAction(
     return {
       error:
         getFriendlyDatabaseError(error) ??
-        "فضای شروع حساب کاربری ساخته نشد. لطفاً دوباره تلاش کنید.",
+        "فضای شروع حساب کاربری ساخته نشد، لطفاً دوباره تلاش کنید",
     };
   }
   await createSession(user.id);
@@ -247,11 +247,11 @@ export async function signupAction(
     });
 
   if (!parsed.success) {
-    return { error: "یک نام، نام کاربری، ایمیل و رمز عبور معتبر وارد کنید." };
+    return { error: "یک نام، نام کاربری، ایمیل و رمز عبور معتبر وارد کنید" };
   }
 
   if (parsed.data.password !== parsed.data.confirmPassword) {
-    return { error: "تکرار رمز عبور با رمز اصلی یکسان نیست." };
+    return { error: "تکرار رمز عبور با رمز اصلی یکسان نیست" };
   }
 
   try {
@@ -315,7 +315,7 @@ export async function signupAction(
     });
 
     if (!emailResult.ok) {
-      return { error: `${emailResult.message}. ${getAuthHelpText()}` };
+      return { error: `${emailResult.message}، ${getAuthHelpText()}` };
     }
   } catch (error) {
     if (isDuplicateUsernameError(error)) {
@@ -325,7 +325,7 @@ export async function signupAction(
     return {
       error:
         getFriendlyDatabaseError(error) ??
-        "در حال حاضر ساخت حساب ممکن نیست.",
+        "در حال حاضر ساخت حساب ممکن نیست",
     };
   }
 
@@ -347,14 +347,14 @@ export async function completeSignupVerificationAction(
     });
 
   if (!parsed.success) {
-    return { error: "کد تایید ۶ رقمی را درست وارد کنید." };
+    return { error: "کد تایید ۶ رقمی را درست وارد کنید" };
   }
 
   const pendingSignup = await getActivePendingSignupByEmail(parsed.data.email);
 
   if (!pendingSignup) {
     return {
-      error: "درخواست ثبت‌نام منقضی شده است. دوباره ثبت‌نام را شروع کنید.",
+      error: "درخواست ثبت‌نام منقضی شده است، دوباره ثبت‌نام را شروع کنید",
     };
   }
 
@@ -363,7 +363,7 @@ export async function completeSignupVerificationAction(
     pendingSignup.verificationCodeHash
   ) {
     return {
-      error: "کد واردشده درست نیست. دوباره بررسی کنید.",
+      error: "کد واردشده درست نیست، دوباره بررسی کنید",
       email: parsed.data.email,
     };
   }
@@ -416,7 +416,7 @@ export async function completeSignupVerificationAction(
     return {
       error:
         getFriendlyDatabaseError(error) ??
-        "تکمیل ثبت‌نام در حال حاضر ممکن نیست.",
+        "تکمیل ثبت‌نام در حال حاضر ممکن نیست",
       email: parsed.data.email,
     };
   }
@@ -437,7 +437,7 @@ export async function resendSignupVerificationCodeAction(
     });
 
   if (!parsed.success) {
-    return { error: "ایمیل معتبر وارد کنید." };
+    return { error: "ایمیل معتبر وارد کنید" };
   }
 
   const rateLimitKey = `signup-code:${parsed.data.email}`;
@@ -445,7 +445,7 @@ export async function resendSignupVerificationCodeAction(
 
   if (rateLimit.blocked) {
     return {
-      error: `برای ارسال دوباره کمی صبر کنید. ${getAuthHelpText()}`,
+      error: `برای ارسال دوباره کمی صبر کنید، ${getAuthHelpText()}`,
       email: parsed.data.email,
     };
   }
@@ -454,7 +454,7 @@ export async function resendSignupVerificationCodeAction(
 
   if (!pendingSignup) {
     return {
-      error: "درخواست ثبت‌نام منقضی شده است. دوباره ثبت‌نام را شروع کنید.",
+      error: "درخواست ثبت‌نام منقضی شده است، دوباره ثبت‌نام را شروع کنید",
     };
   }
 
@@ -483,14 +483,14 @@ export async function resendSignupVerificationCodeAction(
 
     if (!emailResult.ok) {
       return {
-        error: `${emailResult.message}. ${getAuthHelpText()}`,
+        error: `${emailResult.message}، ${getAuthHelpText()}`,
         email: parsed.data.email,
       };
     }
   } catch (error) {
     console.error("Failed to resend signup verification code", error);
     return {
-      error: `ارسال کد تایید ناموفق بود. ${getAuthHelpText()}`,
+      error: `ارسال کد تایید ناموفق بود، ${getAuthHelpText()}`,
       email: parsed.data.email,
     };
   }
@@ -524,7 +524,7 @@ export async function updateProfileAction(
     });
 
   if (!parsed.success) {
-    return { error: "نام، نام کاربری و ایمیل معتبر وارد کنید." };
+    return { error: "نام، نام کاربری و ایمیل معتبر وارد کنید" };
   }
 
   try {
@@ -544,13 +544,13 @@ export async function updateProfileAction(
     return {
       error:
         getFriendlyDatabaseError(error) ??
-        "در حال حاضر به‌روزرسانی پروفایل ممکن نیست.",
+        "در حال حاضر به‌روزرسانی پروفایل ممکن نیست",
     };
   }
 
   revalidatePath("/workspace");
   revalidatePath("/settings");
-  return { success: "پروفایل با موفقیت به‌روزرسانی شد." };
+  return { success: "پروفایل با موفقیت به‌روزرسانی شد" };
 }
 
 export async function changePasswordAction(
@@ -570,7 +570,7 @@ export async function changePasswordAction(
     });
 
   if (!parsed.success) {
-    return { error: "یک رمز عبور جدید وارد کنید." };
+    return { error: "یک رمز عبور جدید وارد کنید" };
   }
 
   const matches = await argon2.verify(
@@ -579,7 +579,7 @@ export async function changePasswordAction(
   );
 
   if (!matches) {
-    return { error: "رمز عبور فعلی نادرست است." };
+    return { error: "رمز عبور فعلی نادرست است" };
   }
 
   await prisma.user.update({
@@ -592,7 +592,7 @@ export async function changePasswordAction(
 
   revalidatePath("/settings");
   revalidatePath("/settings/security");
-  return { success: "رمز عبور با موفقیت تغییر کرد." };
+  return { success: "رمز عبور با موفقیت تغییر کرد" };
 }
 
 export async function requestPasswordResetAction(
@@ -608,7 +608,7 @@ export async function requestPasswordResetAction(
     });
 
   if (!parsed.success) {
-    return { error: "یک ایمیل معتبر وارد کنید." };
+    return { error: "یک ایمیل معتبر وارد کنید" };
   }
 
   const headerList = await headers();
@@ -687,11 +687,11 @@ export async function resetPasswordAction(
     });
 
   if (!parsed.success) {
-    return { error: "اطلاعات بازیابی رمز عبور کامل نیست." };
+    return { error: "اطلاعات بازیابی رمز عبور کامل نیست" };
   }
 
   if (parsed.data.password !== parsed.data.confirmPassword) {
-    return { error: "تکرار رمز عبور با رمز اصلی یکسان نیست." };
+    return { error: "تکرار رمز عبور با رمز اصلی یکسان نیست" };
   }
 
   const tokenHash = getTokenHash(parsed.data.token);
@@ -708,7 +708,7 @@ export async function resetPasswordAction(
     }
 
     return {
-      error: "لینک بازیابی نامعتبر یا منقضی شده است. دوباره درخواست بدهید.",
+      error: "لینک بازیابی نامعتبر یا منقضی شده است، دوباره درخواست بدهید",
     };
   }
 
