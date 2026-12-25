@@ -71,7 +71,7 @@ async function main() {
         userId: ownerId,
         groupId: defaultGroupId,
         name: "Quick Notes",
-        description: "Personal space for thoughts, plans, and study notes.",
+        description: "Personal space for thoughts, plans, and study notes",
       },
     });
 

@@ -1,3 +1,4 @@
+import Script from "next/script";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 
@@ -63,6 +64,7 @@ export default function RootLayout({
       >
         <PwaRuntime />
         {children}
+        <Script src="/dropdown.js" strategy="afterInteractive" />
       </body>
     </html>
   );

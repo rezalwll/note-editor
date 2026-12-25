@@ -41,7 +41,7 @@ function tombstoneConflict(
     entityType: tombstone.entityType,
     entityId: tombstone.entityId,
     createdAt: tombstone.deletedAt,
-    message: "This item was permanently deleted on another device.",
+    message: "This item was permanently deleted on another device",
     localPayload,
     remotePayload: tombstoneRemotePayload(userId, tombstone),
   };
